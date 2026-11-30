@@ -278,6 +278,7 @@ ul.plain li { margin-bottom: 6px; }
 .gpic .gs { font-size: calc(13px * var(--fs, 1)); color: var(--ink-dim); }
 .pbox { position: fixed; inset: 0; z-index: 200; background: rgba(5,4,8,.9); display: flex; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out; }
 .pbox[hidden] { display: none; }
+[hidden] { display: none !important; }
 .pbox figure { margin: 0; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .pbox img { max-width: 100%; max-height: calc(100vh - 80px); object-fit: contain; border: 1px solid var(--gold); }
 .pbox figcaption { font-family: var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-size: calc(14px * var(--fs, 1)); text-align: center; }
@@ -286,6 +287,7 @@ ul.plain li { margin-bottom: 6px; }
 .lv .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .pill { white-space: normal; max-width: 100%; font-size: calc(14px * var(--fs, 1)); padding: 2px 9px; border: 1px solid rgba(154,131,201,.45); color: #cbbde8; background: rgba(154,131,201,.08); }
 .pill.feat { border-color: rgba(201,164,92,.5); color: var(--gold-hi); background: rgba(201,164,92,.08); }
+.pill.known { border-color: rgba(143,176,122,.6); color: #b7d3a4; background: rgba(143,176,122,.1); }
 .pill.feat2 { border-color: rgba(143,176,122,.5); color: #b7d3a4; background: rgba(143,176,122,.08); }
 
 /* Items */
@@ -1167,9 +1169,9 @@ h1 { overflow-wrap: normal; min-width: 0; }
         <div class="path">
           <div class="lv now"><div class="num">2</div><div class="what"><strong>You are here.</strong> Lean on Faerie Fire, Vicious Mockery and Healing Word.</div></div>
           <div class="lv major"><div class="num">3</div><div class="what"><strong>College of Swords</strong> · Two-Weapon Fighting · Expertise in Persuasion and Deception (or Performance)
-            <div class="pills"><span class="pill">Hold Person</span></div></div></div>
-          <div class="lv"><div class="num">4</div><div class="what">First feat
-            <div class="pills"><span class="pill feat">Ability Improvement: +2 DEX</span><span class="pill">Cantrip: Friends or Minor Illusion</span><span class="pill">Cloud of Daggers</span></div></div></div>
+            <div class="pills"><span class="pill">Hold Person</span><span class="pill">Cloud of Daggers</span></div></div></div>
+          <div class="lv"><div class="num">4</div><div class="what">First feat. Heat Metal shuts down anyone in metal armour; Shatter hits a whole group.
+            <div class="pills"><span class="pill feat">Ability Improvement: +2 DEX</span><span class="pill">Cantrip: Friends or Minor Illusion</span><span class="pill">Heat Metal or Shatter</span></div></div></div>
           <div class="lv major"><div class="num">5</div><div class="what"><strong>Font of Inspiration</strong>: Inspiration now comes back on a short rest, so you can flourish much more often
             <div class="pills"><span class="pill">Hypnotic Pattern</span></div></div></div>
           <div class="lv major"><div class="num">6</div><div class="what"><strong>Extra Attack</strong> · Countercharm
@@ -6845,6 +6847,18 @@ var GALLERY = {
       });
       if (!hit && L > +rows[rows.length - 1].querySelector('.num').textContent) hit = rows[rows.length - 1];
       if (hit) { hit.classList.remove('done'); hit.classList.add('now'); var w = hit.querySelector('.what'); if (w) w.insertAdjacentHTML('afterbegin', '<strong>You are here.</strong> '); }
+      // spell pills the character already knows get a tick; a future level suggesting one is flagged (fix the text at the next refresh)
+      var sn = function (s) { return String(s || '').toLowerCase().replace(/[’']/g, '').replace(/\b\d+\b/g, '').replace(/[^a-z]+/g, ' ').trim(); };
+      var known = {}; (CH[id].spells || []).forEach(function (s) { known[sn(s)] = 1; });
+      rows.forEach(function (r) {
+        var n = +((r.querySelector('.num') || {}).textContent || 0);
+        Array.prototype.forEach.call(r.querySelectorAll('.pill:not(.feat):not(.feat2)'), function (p) {
+          var names = p.textContent.replace(/^(Cantrip|or)\s*:?\s*/i, '').split(/\s+or\s+|,\s*/);
+          if (!names.some(function (x) { return known[sn(x)]; })) return;
+          p.classList.add('known'); p.title = n > L ? 'Already known' : 'Known';
+          p.insertAdjacentHTML('afterbegin', '✓ ');
+        });
+      });
     });
   });
   // items to hunt: tick the ones someone in the party already has (worn or in a backpack)
