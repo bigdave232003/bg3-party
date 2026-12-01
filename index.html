@@ -650,6 +650,10 @@ dialog.lightbox button {
   background: var(--panel); color: var(--ink); border: 1px solid var(--gold-lo); padding: 8px 14px; cursor: pointer;
 }
 dialog.lightbox button:hover { border-color: var(--gold); color: var(--gold-hi); }
+dialog.lightbox .lb-nav { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+dialog.lightbox .lb-nav button { font-size: calc(18px * var(--fs, 1)); letter-spacing: 0; padding: 4px 14px; line-height: 1; }
+dialog.lightbox .lb-count { font-family: var(--display); color: var(--ink-dim); font-size: calc(12px * var(--fs, 1)); letter-spacing: .1em; min-width: 3.2em; text-align: center; }
+dialog.lightbox .lb-nav[hidden] { display: none; }
 @media (max-width: 600px) { .empty { grid-template-columns: minmax(0, 1fr); padding: 20px; } .empty .polaroid { max-width: 220px; } }
 
 /* The Fallen */
@@ -776,6 +780,12 @@ html.dv15 .switcher .wrap, html.dv2 .switcher .wrap { flex-wrap: wrap; overflow-
 .qlist.done .qd { display: none; }
 /* a quest with its parts tucked underneath, indented on a gold rail */
 .qgroup { display: grid; gap: 6px; }
+.qhead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: stretch; }
+.qfold { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 64px; padding: 6px 8px; background: rgba(201,164,92,.06); border: 1px solid var(--gold-lo); color: var(--gold); font-family: var(--display); font-size: calc(11px * var(--fs, 1)); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.qfold:hover, .qfold:focus-visible { border-color: var(--gold); color: var(--gold-hi); outline: none; }
+.qfold .chev { font-size: calc(13px * var(--fs, 1)); transition: transform .2s ease; }
+.qfold[aria-expanded="false"] .chev { transform: rotate(-90deg); }
+.qfold small { font-family: var(--body, inherit); text-transform: none; letter-spacing: 0; color: var(--ink-dim); font-size: calc(11px * var(--fs, 1)); }
 .qsubs { display: grid; gap: 6px; margin-left: calc(24px * var(--fs, 1)); padding-left: 12px; border-left: 2px solid var(--gold-lo); }
 .qs { display: grid; grid-template-columns: calc(56px * var(--fs, 1)) minmax(0, 1fr); gap: 12px; align-items: center; padding: 6px 8px; background: rgba(0,0,0,.2); border: 1px solid rgba(110,90,51,.5); text-decoration: none; color: inherit; }
 .qs:hover { border-color: var(--gold); }
@@ -2052,7 +2062,7 @@ h1 { overflow-wrap: normal; min-width: 0; }
 </main>
 <dialog class="lightbox" id="lightbox" aria-label="Screenshot" data-placeholder="journal">
   <img id="lb-img" alt="">
-  <div class="lb-bar"><span class="lb-title" id="lb-title"></span><button type="button" id="lb-close">Close</button></div>
+  <div class="lb-bar"><span class="lb-title" id="lb-title"></span><span class="lb-nav"><button type="button" id="lb-prev" aria-label="Previous picture">‹</button><span class="lb-count" id="lb-count"></span><button type="button" id="lb-next" aria-label="Next picture">›</button></span><button type="button" id="lb-close">Close</button></div>
 </dialog>
 </div>
 
@@ -8746,7 +8756,10 @@ var PARTY = {
    "CHA_Jergal_HasMet_AtChapel",
    "GLO_Jergal_HasMet",
    "GLO_Jergal_State_CanResurrect"
-  ]
+  ],
+  "respecs": {
+   "hagra": 1
+  }
  },
  "quests": {
   "active": [
@@ -9535,7 +9548,7 @@ var SAVE = { time: PARTY.saveTime };
   var jc = document.getElementById('jcamp');
   if (jc) { var total = 0, sm = 0; Object.keys(CH).forEach(function (k) { total += (CH[k].kills || []).length; sm += (CH[k].smashed || []).length; });
     var p = document.createElement('p'); p.className = 'jcamp'; p.textContent = 'Fights: ' + (PARTY.fights || 0) + '. Party body count: ' + total + '. Things smashed: ' + sm + '.'; jc.parentNode.insertBefore(p, jc.nextSibling);
-    // Withers: what the save knows about him (his story flags; it keeps no count of resurrections or respecs)
+    // Withers: what the save knows about him (his story flags; the game keeps no count of resurrections or respecs, so respecs are counted between saves)
     var W = PARTY.withers, ws = function (s) { return s ? '<small>' + esc(s) + '</small>' : ''; };
     if (W) {
       // who he can bring back: his own list once he's at camp, otherwise any companion lying dead (0 HP)
@@ -9547,6 +9560,9 @@ var SAVE = { time: PARTY.saveTime };
         ['↺', 'Respec', W.respecPrice != null ? { html: C + W.respecPrice } : '–', ws(W.respecPrice != null ? 'Per character.' : '')],
         ['☠', 'Can revive', dead.length ? dead.join(', ') : 'Nobody', ws(dead.length ? '' : 'Everyone is still breathing.')]
       ];
+      // respecs: counted between saves by extract.js (respecs.json), since the game keeps no tally
+      var RS = W.respecs || {}, rsKeys = Object.keys(RS), rsTotal = rsKeys.reduce(function (s, k) { return s + RS[k]; }, 0);
+      rows.splice(3, 0, ['✎', 'Respecs done', rsTotal, ws(rsTotal ? rsKeys.map(function (k) { return first(k) + (RS[k] > 1 ? ' ×' + RS[k] : ''); }).join(', ') : 'Everyone still likes who they are.')]);
       var wd = document.createElement('div'); wd.className = 'withers frame';
       wd.innerHTML = '<img src="story/withers-painted.jpg" alt="Painted portrait of Withers in a candlelit crypt">' +
         '<div><h3>Withers <small>The camp undertaker</small></h3><div class="fun">' + rows.map(function (x) {
@@ -9861,12 +9877,38 @@ var JOURNAL = [
   ],
   "notes": [],
   "party": [
-   { "who": "davew", "text": "We met a dog called Scratch. We didn't kill it.", "img": "journal/2026-11-30-davew-1.jpg", "kind": "drawing" },
-   { "who": "davew", "text": "Spooky Book", "img": "journal/2026-11-30-davew-2.jpg", "kind": "drawing" },
-   { "who": "davew", "text": "Bow Chicka Wow Wow", "img": "journal/2026-11-30-davew-3.jpg", "kind": "drawing" },
-   { "who": "davew", "text": "We Met the Devil! Fantastic Voice.", "img": "journal/2026-11-30-davew-4.jpg", "kind": "drawing" },
-   { "who": "davew", "text": "We didn't save the traders in the cave. Got their shit though.", "img": "journal/2026-11-30-davew-5.jpg", "kind": "drawing" }
-  ]
+   {
+    "who": "davew",
+    "text": "We met a dog called Scratch. We didn't kill it.",
+    "img": "journal/2026-11-30-davew-1.jpg",
+    "kind": "drawing"
+   },
+   {
+    "who": "davew",
+    "text": "Spooky Book",
+    "img": "journal/2026-11-30-davew-2.jpg",
+    "kind": "drawing"
+   },
+   {
+    "who": "davew",
+    "text": "Bow Chicka Wow Wow",
+    "img": "journal/2026-11-30-davew-3.jpg",
+    "kind": "drawing"
+   },
+   {
+    "who": "davew",
+    "text": "We Met the Devil! Fantastic Voice.",
+    "img": "journal/2026-11-30-davew-4.jpg",
+    "kind": "drawing"
+   },
+   {
+    "who": "davew",
+    "text": "We didn't save the traders in the cave. Got their shit though.",
+    "img": "journal/2026-11-30-davew-5.jpg",
+    "kind": "drawing"
+   }
+  ],
+  "played": 29529
  },
  {
   "title": "The Gate, the Grove and a Fellow Bard",
@@ -9912,7 +9954,8 @@ var JOURNAL = [
     "img": "journal/2026-11-26-davew-2.jpg",
     "kind": "drawing"
    }
-  ]
+  ],
+  "played": 19993
  },
  {
   "title": "From the Nautiloid to the Overgrown Ruins",
@@ -9941,7 +9984,8 @@ var JOURNAL = [
    "Find a Cure",
    "Get Help from Healer Nettie"
   ],
-  "notes": []
+  "notes": [],
+  "played": 11898
  }
 ];
 /* THE FALLEN: newest first. Portraits live in fallen/ next to index.html.
@@ -10026,23 +10070,29 @@ var FALLEN = [
     var d = new Date(s + 'T12:00:00');
     return isNaN(d) ? s : d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
   }
+  var cur = { pics: [], i: 0 };
+  function openPics(pics, i) { cur.pics = pics; cur.i = i; showPic(); if (lb.showModal) { if (!lb.open) lb.showModal(); } else lb.setAttribute('open', ''); }
   if (!JOURNAL.length) { empty.hidden = false; return; }
-  JOURNAL.forEach(function (j) {
+  JOURNAL.forEach(function (j, ji) {
     var card = el('article', 'frame entry');
     var btn = el('button', 'shot'); btn.type = 'button';
     btn.setAttribute('aria-label', 'Open full size: ' + j.title);
     var img = el('img'); img.src = j.img; img.alt = j.caption || j.title; img.loading = 'lazy';
     btn.appendChild(img);
-    btn.addEventListener('click', function () {
-      lbImg.src = j.img; lbImg.alt = img.alt; lbTitle.textContent = j.title;
-      if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
-    });
+    // every picture in this post (the main one, then the party's), so the viewer can step through them with ← →
+    var pics = [{ src: j.img, alt: img.alt, title: j.title }];
+    btn.addEventListener('click', function () { openPics(pics, 0); });
     var sw = el('div', 'shotwrap'); sw.appendChild(btn);
     if (j.caption) sw.appendChild(el('p', 'from', j.caption));
     card.appendChild(sw);
     var body = el('div', 'ebody'); card.appendChild(body);
     var meta = el('div', 'meta');
-    [j.act, j.place, j.date && fmtDate(j.date), j.since && j.save ? j.since + ' → ' + j.save : j.save].forEach(function (m) { if (m) meta.appendChild(el('span', null, m)); });
+    // "Act 1 · 30 Nov 2026 · Forest → The Risen Road · 2h 38m": where the previous entry ended, where this one ended,
+    // and the session length from the game's play clock (this save's minus the previous one's)
+    var older = JOURNAL[ji + 1], fromPlace = older ? older.place : 'Start';
+    var secs = j.played ? j.played - (older && older.played || 0) : 0;
+    var hm = secs > 0 ? Math.floor(secs / 3600) + 'h ' + Math.floor(secs % 3600 / 60) + 'm' : '';
+    [j.act, j.date && fmtDate(j.date), j.place ? fromPlace + ' → ' + j.place : '', hm].forEach(function (m) { if (m) meta.appendChild(el('span', null, m)); });
     body.appendChild(meta);
     body.appendChild(el('h3', null, j.title));
     if (j.story && j.story.length) { var st = el('div', 'tale'); j.story.forEach(function (t) { st.appendChild(el('p', null, t)); }); body.appendChild(st); }
@@ -10070,7 +10120,8 @@ var FALLEN = [
         if (p.img) {
           var b2 = el('button', 'shot'); b2.type = 'button'; b2.setAttribute('aria-label', 'Open full size: ' + (PLAYER[p.who] || p.who) + "'s picture");
           var im = el('img'); im.src = p.img; im.alt = p.alt || p.text || ''; im.loading = 'lazy'; b2.appendChild(im);
-          b2.addEventListener('click', function () { lbImg.src = p.img; lbImg.alt = im.alt; lbTitle.textContent = (PLAYER[p.who] || p.who) + (p.kind ? ' · ' + (KIND[p.kind] || p.kind) : ''); if (lb.showModal) lb.showModal(); else lb.setAttribute('open', ''); });
+          var at = pics.push({ src: p.img, alt: im.alt, title: (PLAYER[p.who] || p.who) + (p.kind ? ' · ' + (KIND[p.kind] || p.kind) : '') + (p.text ? ': "' + p.text + '"' : '') }) - 1;
+          b2.addEventListener('click', function () { openPics(pics, at); });
           fig.appendChild(b2);
         }
         var cap = el('figcaption'); if (p.kind) cap.appendChild(el('small', null, KIND[p.kind] || p.kind));
@@ -10084,6 +10135,15 @@ var FALLEN = [
   function close() { if (lb.close) lb.close(); else lb.removeAttribute('open'); }
   document.getElementById('lb-close').addEventListener('click', close);
   lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  // gallery: ← → (or the ‹ › buttons, or a swipe) step through the open post's pictures, wrapping round
+  var nav = lb.querySelector('.lb-nav'), cnt = document.getElementById('lb-count');
+  function showPic() { var p = cur.pics[cur.i]; lbImg.src = p.src; lbImg.alt = p.alt; lbTitle.textContent = p.title; nav.hidden = cur.pics.length < 2; cnt.textContent = (cur.i + 1) + ' / ' + cur.pics.length; }
+  function step(d) { if (!cur.pics.length) return; cur.i = (cur.i + d + cur.pics.length) % cur.pics.length; showPic(); }
+  document.getElementById('lb-prev').addEventListener('click', function () { step(-1); });
+  document.getElementById('lb-next').addEventListener('click', function () { step(1); });
+  lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } });
+  var tx = null; lbImg.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  lbImg.addEventListener('touchend', function (e) { if (tx == null) return; var dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); });
 })();
 (function () {
   var names = ['nyx', 'azurae', 'hagra', 'gale', 'shadowheart', 'astarion', 'wyll', 'journal', 'fallen'];
@@ -10222,13 +10282,29 @@ b.addEventListener('click',function(){var n=L[(L.indexOf(cur())+1)%L.length];r.c
     var ks = (kids[q.id] || []).slice().sort(function (a, b) { return a.done - b.done; });   // open parts first, finished ones after
     if (!ks.length) return card(q, done);
     var qq = /^Main quest\. Subquests:/.test(q.desc || '') ? Object.assign({}, q, { desc: '' }) : q;   // the wiki's list of parts is redundant here
-    return '<div class="qgroup">' + card(qq, done) + '<div class="qsubs">' + ks.map(sub).join('') + '</div></div>';
+    var open = ks.filter(function (k) { return !k.done; }).length;
+    return '<div class="qgroup" data-q="' + esc(q.id) + '"><div class="qhead">' + card(qq, done) +
+      '<button type="button" class="qfold" aria-expanded="true" title="Show or hide the parts of this quest"><span class="chev" aria-hidden="true">▾</span>' +
+      ks.length + (ks.length > 1 ? ' parts' : ' part') + (open && open < ks.length ? '<small>' + open + ' open</small>' : '') + '</button></div>' +
+      '<div class="qsubs">' + ks.map(sub).join('') + '</div></div>';
+  }
+  // fold a quest's parts away; remembered per viewer
+  function qstore(k, v) { try { if (v == null) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function wireFolds(root) {
+    if (!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll('.qgroup'), function (g) {
+      var b = g.querySelector('.qfold'), s = g.querySelector('.qsubs'), key = 'qfold:' + g.getAttribute('data-q'); if (!b || !s) return;
+      function set(o) { b.setAttribute('aria-expanded', String(o)); s.hidden = !o; }
+      set(qstore(key) !== '0');
+      b.addEventListener('click', function () { var o = b.getAttribute('aria-expanded') !== 'true'; set(o); qstore(key, o ? '1' : '0'); });
+    });
   }
   var topAct = act.filter(function (q) { return !(q.parent && (isAct[q.parent] || isFin[q.parent])); });
   var topFin = fin.filter(function (q) { return !(q.parent && (isAct[q.parent] || isFin[q.parent])); });
   var qa = document.getElementById('q-active'), qd = document.getElementById('q-done');
   if (qa) qa.innerHTML = topAct.map(function (q) { return group(q, false); }).join('') || '<p class="jcamp">Nothing on the go. Suspicious.</p>';
   if (qd) qd.innerHTML = topFin.slice(0, 5).map(function (q) { return group(q, true); }).join('') || '<p class="jcamp">Nothing finished yet.</p>';
+  wireFolds(qa); wireFolds(qd);
 
   var XPT = [0, 0, 300, 900, 2700, 6500, 13000, 21000, 30000, 42000, 56000, 76000, 100000];
   var SUB = { CircleOfStars: 'Circle of the Stars', BladesingingSchool: 'Bladesinging', Hexblade: 'Hexblade', TrickeryDomain: 'Trickery', SwordsCollege: 'College of Swords', Swashbuckler: 'Swashbuckler' };
