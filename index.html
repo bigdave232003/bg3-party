@@ -423,7 +423,7 @@ section.collapsed .section-head h2 { color: var(--ink-dim); }
 .approval .bar::before { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--gold); }
 .approval b { font-family: var(--display); text-align: right; font-variant-numeric: tabular-nums; color: var(--gold-hi); }
 .status-chip { border-color: var(--good) !important; color: #b7d3a4 !important; }
-.status-chip.camp { border-color: var(--gold-lo) !important; color: var(--ink-dim) !important; }
+.status-chip.at-camp { border-color: var(--gold-lo) !important; color: var(--ink-dim) !important; }
 /* HP / XP / gold line */
 .hpline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
 .hpline .hp-cur { color: var(--blood-hi); font-size: calc(16px * var(--fs, 1)); letter-spacing: .04em; }
@@ -1834,7 +1834,7 @@ h1 { overflow-wrap: normal; min-width: 0; }
       <div class="eyebrow">Companion · At camp</div>
       <h1>Shadowheart</h1>
       <p class="tagline">Cleric of a goddess she would rather not discuss. Guarded and sharp-tongued, and already oddly fond of Azurae.</p>
-      <div class="chips"><span class="chip">Half-Elf</span><span class="chip lvl">Trickery Cleric · Level <span data-level="shadowheart"></span></span><span class="chip status-chip camp">At camp</span></div>
+      <div class="chips"><span class="chip">Half-Elf</span><span class="chip lvl">Trickery Cleric · Level <span data-level="shadowheart"></span></span><span class="chip status-chip at-camp">At camp</span></div>
       <div class="stats" data-stats="shadowheart" aria-label="Ability scores"></div>
       <div class="stats-note">Wisdom 17 powers her spells.</div>
       <div class="hpline" data-hp="shadowheart"></div>
@@ -1895,7 +1895,7 @@ h1 { overflow-wrap: normal; min-width: 0; }
       <div class="eyebrow">Companion · At camp</div>
       <h1>Astarion</h1>
       <p class="tagline">Charming, vain and suspiciously pale. Nyx finds him delightful competition.</p>
-      <div class="chips"><span class="chip">High Elf</span><span class="chip lvl">Rogue · Level <span data-level="astarion"></span></span><span class="chip">Swashbuckler</span><span class="chip status-chip camp">At camp</span></div>
+      <div class="chips"><span class="chip">High Elf</span><span class="chip lvl">Rogue · Level <span data-level="astarion"></span></span><span class="chip">Swashbuckler</span><span class="chip status-chip at-camp">At camp</span></div>
       <div class="stats" data-stats="astarion" aria-label="Ability scores"></div>
       <div class="stats-note">Dexterity 17 drives his attacks.</div>
       <div class="hpline" data-hp="astarion"></div>
@@ -1956,7 +1956,7 @@ h1 { overflow-wrap: normal; min-width: 0; }
       <div class="eyebrow">Companion · At camp</div>
       <h1>Wyll</h1>
       <p class="tagline">The Blade of Frontiers. A hero of the Sword Coast with one pale eye, a pact with a devil and very good manners. Nyx suspects he rehearses his entrances.</p>
-      <div class="chips"><span class="chip">Human</span><span class="chip lvl">Warlock · Level <span data-level="wyll"></span></span><span class="chip">The Fiend</span><span class="chip status-chip camp">At camp</span></div>
+      <div class="chips"><span class="chip">Human</span><span class="chip lvl">Warlock · Level <span data-level="wyll"></span></span><span class="chip">The Fiend</span><span class="chip status-chip at-camp">At camp</span></div>
       <div class="stats" data-stats="wyll" aria-label="Ability scores"></div>
       <div class="stats-note">Charisma 17 powers his spells, the same as Hagra's.</div>
       <div class="hpline" data-hp="wyll"></div>
@@ -2052,7 +2052,7 @@ h1 { overflow-wrap: normal; min-width: 0; }
         <div class="jfield"><span>Picture <small>(one, optional)</small></span>
           <label class="jdrop" id="jdrop"><input type="file" name="image" accept="image/*" id="jfile" aria-label="Add a picture"><img id="jprev" alt="" hidden><span class="jdrop-txt" id="jdrop-txt"><b>Drop a screenshot here, or tap to choose</b><small>No picture? One is painted from your words, with everyone looking like themselves.</small></span></label>
         </div>
-        <label class="jtick"><input type="checkbox" name="drawing"><span><b>Make it a hand drawing on old paper</b><small>Your screenshot, or the painted picture, redrawn in ink on yellowed paper.</small></span></label>
+        <label class="jtick"><input type="checkbox" name="drawing" checked><span><b>Make it a hand drawing on old paper</b><small>Your screenshot, or the painted picture, redrawn in ink on yellowed paper.</small></span></label>
         <fieldset class="jentry"><legend>Which entry is it for?</legend>
           <label><input type="radio" name="entry" value="next" checked><span><b>The next one</b><small>The session we're playing now, written up at the next refresh.</small></span></label>
           <label><input type="radio" name="entry" value="latest"><span><b>The newest one already up</b><small id="jlatest">The last "Since last time" entry.</small></span></label>
@@ -9641,7 +9641,7 @@ var GALLERY = {
     var nav = document.querySelector('a.who[data-sheet="' + id + '"] small'); if (nav) nav.textContent = st;
     var sh = document.getElementById('sheet-' + id); if (!sh) return;
     var eb = sh.querySelector('.eyebrow'); if (eb && /^Companion/.test(eb.textContent)) eb.textContent = 'Companion · ' + st;
-    var chip = sh.querySelector('.status-chip'); if (chip) { chip.textContent = st; chip.classList.toggle('camp', !c.inParty); }
+    var chip = sh.querySelector('.status-chip'); if (chip) { chip.textContent = st; chip.classList.toggle('at-camp', !c.inParty); }
   });
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var first = function (id) { return CH[id] ? CH[id].name.split(' ')[0] : id; };
@@ -9832,7 +9832,7 @@ var SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbz22UnGpm2AdaLjG2ZVI3W
     }).then(function (res) {
       if (!res.ok) throw new Error(res.error || 'Not sent.');
       store('jadd:word', f.word.value.trim());
-      f.text.value = ''; f.drawing.checked = false; picked = null; file.value = ''; prev.hidden = true; syncNeed();
+      f.text.value = ''; f.drawing.checked = true; picked = null; file.value = ''; prev.hidden = true; syncNeed();
       txt.innerHTML = '<b>Drop a screenshot here, or tap to choose</b><small>No picture? One is painted from your words, with everyone looking like themselves.</small>';
       say('Sent, ' + res.name + '. It will be in the next entry.', 'ok'); showWaiting();
     }).catch(function (err) { say(err.message || 'Not sent. Try again.', 'bad'); }).then(function () { btn.disabled = false; });
