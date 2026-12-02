@@ -515,6 +515,14 @@ section.collapsed .section-head h2 { color: var(--ink-dim); }
 :is(.equip, .camp) .eslot.on .ic { color: var(--gold-hi); }
 :is(.equip, .camp) .eslot.r-unc-b { border-color: #5fae4f; box-shadow: inset 0 0 18px rgba(95,174,79,.18); }
 :is(.equip, .camp) .eslot.r-unc-b .ic { color: #9ed68d; }
+/* same colours as the game (and the backpack): uncommon green, rare blue, very rare purple, legendary gold, story orange */
+:is(.equip, .camp) .eslot.r-rare-b { border-color: #4f86c6; box-shadow: inset 0 0 18px rgba(79,134,198,.22); }
+:is(.equip, .camp) .eslot.r-rare-b .ic { color: #8fbdf0; }
+:is(.equip, .camp) .eslot.r-vrare-b { border-color: #9a63cf; box-shadow: inset 0 0 18px rgba(154,99,207,.22); }
+:is(.equip, .camp) .eslot.r-vrare-b .ic { color: #c79bf0; }
+:is(.equip, .camp) .eslot.r-leg-b { border-color: #c9953a; box-shadow: inset 0 0 18px rgba(201,149,58,.24); }
+:is(.equip, .camp) .eslot.r-leg-b .ic { color: #e8b35a; }
+:is(.equip, .camp) .eslot.r-story-b { border-color: #b07a3c; box-shadow: inset 0 0 18px rgba(176,122,60,.2); }
 :is(.equip, .camp) .eslot.on:hover, :is(.equip, .camp) .eslot.on:focus-visible { border-color: var(--gold-hi); background: radial-gradient(circle at 50% 35%, #3a2f2a, #15110f); }
 :is(.equip, .camp) .eslot[aria-pressed="true"] { border-color: var(--gold-hi); box-shadow: 0 0 0 1px var(--gold-hi), 0 0 16px rgba(233,207,143,.25); }
 .equip-hint { margin: 8px 0 0; }
@@ -545,6 +553,11 @@ section.collapsed .section-head h2 { color: var(--ink-dim); }
 .tip .t-head { font-family: var(--display); font-size: calc(11px * var(--fs, 1)); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 10px 0 4px; }
 .tip .t-flav { font-style: italic; color: #cbbf9f; margin: 10px 0 0; }
 .tip .t-tip { margin: 10px 0 0; padding-left: 10px; border-left: 2px solid var(--blood-hi); }
+.tip .t-bonus { list-style: none; margin: 10px 0 0; padding: 0; color: #9ed68d; }
+.tip .t-bonus li::before { content: '+ '; color: var(--gold-lo); }
+.tip .t-passives { margin-top: 10px; display: grid; gap: 8px; }
+.tip .t-passives p { margin: 0; padding-left: 10px; border-left: 2px solid #7fd36a; }
+.tip .t-passives b { display: block; color: var(--gold-hi); font-family: var(--display); letter-spacing: .06em; font-weight: 600; }
 .tip .t-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; padding-top: 8px; border-top: 1px solid rgba(110,90,51,.45); font-size: calc(13px * var(--fs, 1)); color: var(--ink-dim); font-variant-numeric: tabular-nums; }
 @media (max-width: 600px) {
   .tip { left: 16px !important; right: 16px; top: auto !important; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: auto; max-height: 60vh; overflow: auto; }
@@ -4163,6 +4176,7 @@ var PARTY = {
    "quote": "Crafted with care, this robe will protect you from the elements. It won't do much against a sword's thrust, though.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": null
@@ -4192,6 +4206,7 @@ var PARTY = {
    "quote": "A slender but deadly sword, favoured by Waterdhavian nobility.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "WPN_Rapier"
@@ -4214,6 +4229,7 @@ var PARTY = {
    "quote": "Energy crackles around these. Gale wouldn't... Surely he didn't enchant his...",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Underwear_Gale"
@@ -4236,6 +4252,7 @@ var PARTY = {
    "quote": "Made of tough, well-worn leather, these boots have survived years of use, and can survive many more.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Shoes"
@@ -4258,6 +4275,7 @@ var PARTY = {
    "quote": "Somehow, Gale has managed to make his clothes smell like a library. To inhale their aroma is to feel a sudden urge to speak more quietly. Or pay a fine.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Camp_Body_Gale"
@@ -4280,6 +4298,7 @@ var PARTY = {
    "quote": "Made of tough, well-worn leather, these boots have survived years of use, and can survive many more.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": null
@@ -4302,6 +4321,7 @@ var PARTY = {
    "quote": "A hefty, gold-embossed tome, listing gods immemorial.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -4324,6 +4344,7 @@ var PARTY = {
    "quote": "Small compartments line the sack: a compass-sized furrow; a pocket packed with storing salts; and an area for stiff tent legs, fixing pegs, and folded canvas.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Backpack_CampSupplies"
@@ -4346,6 +4367,7 @@ var PARTY = {
    "quote": "A patina of puce alchemical matter coats this pouch - hopefully not the former owner reduced to dust by their experiments.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -4368,6 +4390,7 @@ var PARTY = {
    "quote": "Though the keychain is lightly rusted from use, every new key that jangles on it is a mote of possibility - a frontier to explore.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Keychain"
@@ -4390,6 +4413,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Scroll_Revivify"
@@ -4417,6 +4441,7 @@ var PARTY = {
    "quote": "Someone has carved twenty-seven small lines into the hard wood.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "WPN_Quarterstaff"
@@ -4439,6 +4464,7 @@ var PARTY = {
    "quote": "Built for function rather than fun.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Underwear_Laezel"
@@ -4461,6 +4487,7 @@ var PARTY = {
    "quote": "Provides its wearer a touch of elegance but no additional protection.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": null
@@ -4483,6 +4510,7 @@ var PARTY = {
    "quote": "Tight chains protect the wearer from many sharp weapons, while fabric padding protects the skin from cold metal.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": "2",
    "stats": "ARM_ChainShirt_Body_Shar"
@@ -4509,6 +4537,7 @@ var PARTY = {
    "quote": "A simple but effective mace, cast en masse by human blacksmiths.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "WPN_Mace"
@@ -4531,6 +4560,7 @@ var PARTY = {
    "quote": "The side of this shield has a slightly lighter colour - as if part of it was cut away and replaced.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Shield"
@@ -4553,6 +4583,7 @@ var PARTY = {
    "quote": "If pants could brood...",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Underwear_Shadowheart"
@@ -4575,6 +4606,7 @@ var PARTY = {
    "quote": "These boots are well-maintained and clean, though their soles are thin from wear.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Boots_Leather"
@@ -4597,6 +4629,7 @@ var PARTY = {
    "quote": "A little bar of standard-issue cloister soap is tucked into this outfit. It smells like lime and religious fervour.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Camp_Body_Shadowheart"
@@ -4619,6 +4652,7 @@ var PARTY = {
    "quote": "Made of tough, well-worn leather, these boots have survived years of use, and can survive many more.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": null
@@ -4641,6 +4675,7 @@ var PARTY = {
    "quote": "A draught for curing minor cuts and bruises.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Potion_Healing"
@@ -4663,6 +4698,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Scroll_DetectThoughts"
@@ -4685,6 +4721,7 @@ var PARTY = {
    "quote": "A many-sided box of blackened iron, engraved with pulsating runes. Something stirs within.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": null
@@ -4707,6 +4744,7 @@ var PARTY = {
    "quote": "A standard gambeson of quilted cloth. Good for catching blows, but almost unbearably sweaty.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Padded_Body"
@@ -4729,6 +4767,7 @@ var PARTY = {
    "quote": "Long may these gird the Blade of Frontiers.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Underwear_Wyll"
@@ -4751,6 +4790,7 @@ var PARTY = {
    "quote": "In his good-humored performativity, Wyll could not resist a puff of perfume on these clothes. Possible eau du Frontiers.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Camp_Body_Wyll"
@@ -4773,6 +4813,7 @@ var PARTY = {
    "quote": "Made of tough, well-worn leather, these boots have survived years of use, and can survive many more.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": null
@@ -4795,6 +4836,7 @@ var PARTY = {
    "quote": "The branches of this circlet are half-fossilised, passed down through generations of druids. Fabricated during the founding of the grove, the wreath is forever linked to its lands, the tiny rubies connected to its stones and structures, bidding them to do their bidding.",
    "desc": null,
    "special": "* Nature +1",
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "UNI_Druid_Helmet_Circlet"
@@ -4817,6 +4859,12 @@ var PARTY = {
    "quote": "Embroidered with a simple maxim - 'Nature is the True State of the World' - these hides radiate a faint divine power.",
    "desc": null,
    "special": null,
+   "passives": [
+    {
+     "name": "Order of Nature",
+     "text": "Undead creatures that hit the wearer receive 1d6 Radiant damage. Beasts that hit the wearer deal an additional 1d6 Radiant damage."
+    }
+   ],
    "stealthDis": false,
    "dexCap": "2",
    "stats": "FOR_OwlbearCubs_Armor"
@@ -4845,6 +4893,12 @@ var PARTY = {
    "quote": "Thread-like vines wriggle along this wooden staff.",
    "desc": null,
    "special": null,
+   "passives": [
+    {
+     "name": "Fly Trap",
+     "text": "Chance to Ensnare target if it is not a plant or a beast."
+    }
+   ],
    "stealthDis": false,
    "dexCap": null,
    "stats": "DEN_TunnelStaff"
@@ -4867,6 +4921,7 @@ var PARTY = {
    "quote": "Magic got caught in this heirloom by being exposed to too many wizard family dinners.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "MAG_Safeguard_Shield"
@@ -4889,6 +4944,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": null
@@ -4911,6 +4967,7 @@ var PARTY = {
    "quote": "These boots are well-maintained and clean, though their soles are thin from wear.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Boots_Leather_Druid"
@@ -4933,6 +4990,7 @@ var PARTY = {
    "quote": "Perfect for ambling around a campsite, enjoying the starlight and good conversation.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -4955,6 +5013,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": null
@@ -4977,6 +5036,7 @@ var PARTY = {
    "quote": "Made of glass, sapphires and finely crafted gold, this goblet is as delicate as it is precious.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Goblet_Rich_Gold"
@@ -4999,6 +5059,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": null
@@ -5026,6 +5087,12 @@ var PARTY = {
    "quote": "A bundle of bones and blood - and a soul-piercing demonic presence - is all that remains of the Flind's flail. It would make a decent mace with a particularly nasty bite.",
    "desc": null,
    "special": null,
+   "passives": [
+    {
+     "name": "Yeenoghu's Gift",
+     "text": "Hitting an enemy with this weapon heals the wielder for 1d6 Hit Points - but they can go Mad if they don't continue hitting an enemy each turn. Healing through this item doesn't trigger other passives that react to healing."
+    }
+   ],
    "stealthDis": false,
    "dexCap": null,
    "stats": "PLA_ConflictedFlind_Flail_Broken"
@@ -5048,6 +5115,7 @@ var PARTY = {
    "quote": "This bone - part of a leg, or perhaps an arm - is clean of blood and sinew.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Bone"
@@ -5070,6 +5138,7 @@ var PARTY = {
    "quote": "A small bottle, filled to the brim with arcane energy.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ALCH_Solution_Elixir_Meditation"
@@ -5092,6 +5161,7 @@ var PARTY = {
    "quote": "Fragments of memory and perception smatter this liquid - a crude constellation of thought.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ALCH_Solution_Potion_DetectThoughts"
@@ -5114,6 +5184,7 @@ var PARTY = {
    "quote": "Anyone can squeeze blood from a stone if the edges are sharp enough.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Bloodstone"
@@ -5136,6 +5207,7 @@ var PARTY = {
    "quote": "Hanging suspended in murky slime, the living tadpole looks like some hideous cousin to the slug, only gorged and slick with remnants of brain fluid.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_TadpolePowerJar"
@@ -5158,6 +5230,7 @@ var PARTY = {
    "quote": "A neat and mass-produced notice bearing the empty scroll of Oghma.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "BOOK_GEN_History_SunderingOghmaLetter"
@@ -5180,6 +5253,7 @@ var PARTY = {
    "quote": "A letter written on fine parchment with impeccable calligraphy. It smells faintly of brimstone.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -5207,6 +5281,12 @@ var PARTY = {
    "quote": "Time has dampened this spear's sheen, but the centre glows a faint blue. The magic it exudes feels old, terrible... and divine. The spear was given to its previous owner for his unerring loyalty - even after death.",
    "desc": null,
    "special": null,
+   "passives": [
+    {
+     "name": "Death's Promise",
+     "text": "When the spear misses its target, the wielder's next Attack Roll against that target gains True Strike."
+    }
+   ],
    "stealthDis": false,
    "dexCap": null,
    "stats": "CHA_CompassSpear"
@@ -5229,6 +5309,7 @@ var PARTY = {
    "quote": "A heavy iron key found on the corpse of a long-dead scribe.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "PUZ_Key"
@@ -5251,6 +5332,7 @@ var PARTY = {
    "quote": "Shapes swirl and glow behind the glass, liquid embers folding into and around each other.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_FireBottle"
@@ -5273,6 +5355,7 @@ var PARTY = {
    "quote": "The liquid bubbles slightly as it dissolves any impurities on the inner glass.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_AcidBottle"
@@ -5295,6 +5378,7 @@ var PARTY = {
    "quote": "Strange, incomprehensible whispers emanate from this coin, pervading your mind with rage and despair.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "GLO_SoulCoin"
@@ -5325,6 +5409,7 @@ var PARTY = {
    "quote": "The spring locks back with the tiniest, most satisfying click.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "WPN_HandCrossbow"
@@ -5347,6 +5432,7 @@ var PARTY = {
    "quote": "A humanoid brain - alive and in perfect condition - suspended in cerebrospinal fluid.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": null
@@ -5369,6 +5455,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Scroll_BurningHands"
@@ -5391,6 +5478,7 @@ var PARTY = {
    "quote": "A sticky, sap-like substance trickles down the spikes of this bulb.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_MindflayerBulb_Spiked"
@@ -5413,6 +5501,7 @@ var PARTY = {
    "quote": "Even when closed, a choking acrid smell emanates from this bottle.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_BasicPoison"
@@ -5435,6 +5524,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Feather"
@@ -5457,6 +5547,7 @@ var PARTY = {
    "quote": "A mysterious liquid has dried to the bottom of this bottle.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Bottle"
@@ -5479,6 +5570,7 @@ var PARTY = {
    "quote": "You can find a dozen different currencies in Faerûn, but everyone accepts gold.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_GoldPile"
@@ -5501,6 +5593,7 @@ var PARTY = {
    "quote": "Soft, patchy and ragged, the ears are one of the most appealing parts of a Hyena corpse.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ALCH_Ingredient_Part_HyenaEar"
@@ -5523,6 +5616,7 @@ var PARTY = {
    "quote": "A plain, unadorned note.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -5545,6 +5639,7 @@ var PARTY = {
    "quote": "The journal of Ilyn Toth.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -5567,6 +5662,7 @@ var PARTY = {
    "quote": "Baldur's Bash' is printed in bright, bold letters on the front cover followed by many exclamation marks. This copy is focused on letters to the editor.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "BOOK_GEN_World_BGPeacockLetter"
@@ -5589,6 +5685,7 @@ var PARTY = {
    "quote": "Shifting mercurially within its vial, the toxin holds a promise of swift and delectable death.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_WyvernPoison"
@@ -5611,6 +5708,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": null
@@ -5638,6 +5736,7 @@ var PARTY = {
    "quote": "A deep oily smell wafts from this crude tree branch.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "WPN_Torch"
@@ -5660,6 +5759,7 @@ var PARTY = {
    "quote": "The top of this skull is cracked with a lattice of shallow fractures.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Skull"
@@ -5682,6 +5782,7 @@ var PARTY = {
    "quote": "Intricate blueprints for three impressive-sounding weapons.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -5704,6 +5805,7 @@ var PARTY = {
    "quote": "Simple, direct orders on how to deliver a chest.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -5726,6 +5828,7 @@ var PARTY = {
    "quote": "This book is redolent with the enticing smell of paper and ink.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "BOOK_Alchemy_HealingPotion"
@@ -5748,6 +5851,7 @@ var PARTY = {
    "quote": "The forgotten journal of a small-town healer.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -5770,6 +5874,7 @@ var PARTY = {
    "quote": "If one looks at the eyes etched into this cover long enough, they appear to blink.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "BOOK_GEN_World_GuideOnHags002"
@@ -5792,6 +5897,7 @@ var PARTY = {
    "quote": "A thin and pliable volume, smelling faintly of dust.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "BOOK_GEN_World_MetatextResurrection"
@@ -5814,6 +5920,7 @@ var PARTY = {
    "quote": "Notes detailing a series of unholy experiments.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -5836,6 +5943,7 @@ var PARTY = {
    "quote": "An anti-tiefling screed printed on the cheapest paper, it doesn't seem to have been widely read.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -5858,6 +5966,7 @@ var PARTY = {
    "quote": "The manuscript is eye-catching, if only for its lurid and jarring colour scheme.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "BOOK_GEN_Planes_AdventuresMorrowAstral"
@@ -5880,6 +5989,7 @@ var PARTY = {
    "quote": "A handbill stamped for distribution by a political group calling themselves 'the Keepers of the Gate'.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "BOOK_GEN_World_GatekeeperPamphlet"
@@ -5908,6 +6018,7 @@ var PARTY = {
    "quote": "A common sword, passed between hands both fresh and battle-scarred.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "WPN_Longsword"
@@ -5930,6 +6041,7 @@ var PARTY = {
    "quote": "A heady aroma of hay, musk, and manure greets your nose upon opening the bottle.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Potion_Of_Animal_Speaking"
@@ -5952,6 +6064,7 @@ var PARTY = {
    "quote": "Don't be fooled - this 'potion' will leave you worse for wear.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Potion_Healing"
@@ -5974,6 +6087,7 @@ var PARTY = {
    "quote": "Popular among politicians and adventurers alike.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Potion_Of_Poison_Resistance"
@@ -5996,6 +6110,7 @@ var PARTY = {
    "quote": "This concoction appears rather chewable, thick as it is with herbs and roots.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Antitoxin"
@@ -6018,6 +6133,7 @@ var PARTY = {
    "quote": "It. Is. Not. Too. Late.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": null
@@ -6040,6 +6156,12 @@ var PARTY = {
    "quote": "Delicate twists of magical iron - painstakingly gilded - have been fashioned into these fortifying vambraces.",
    "desc": null,
    "special": null,
+   "passives": [
+    {
+     "name": "Become the Bulwark",
+     "text": "You gain a +2 bonus to Armour Class as long as you are not wearing armour or holding a shield."
+    }
+   ],
    "stealthDis": false,
    "dexCap": null,
    "stats": "UNI_ARM_OfDefense_Gloves"
@@ -6062,6 +6184,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Scroll_MagicMissile"
@@ -6084,6 +6207,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Scroll_FalseLife"
@@ -6106,6 +6230,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Scroll_RayOfEnfeeblement"
@@ -6128,6 +6253,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Scroll_DetectThoughts"
@@ -6150,6 +6276,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -6172,6 +6299,7 @@ var PARTY = {
    "quote": "Just because it is pitted with rust doesn't mean it isn't ideal for digging up new friends.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Tool_Shovel"
@@ -6194,6 +6322,7 @@ var PARTY = {
    "quote": "A half-burnt beeswax candle.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Candle"
@@ -6216,6 +6345,12 @@ var PARTY = {
    "quote": "The helm throbs when violence is near, filling the wearer with a compulsion to act.",
    "desc": null,
    "special": null,
+   "passives": [
+    {
+     "name": "Smooth Start",
+     "text": "At the start of combat, the wearer gains Momentum for 3 turns."
+    }
+   ],
    "stealthDis": false,
    "dexCap": null,
    "stats": "MAG_Mobility_MomentumOnCombatStart_Helmet"
@@ -6238,6 +6373,7 @@ var PARTY = {
    "quote": "A standard gambeson of quilted cloth. Good for catching blows, but almost unbearably sweaty.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "UNI_Astarion_StarterArmor"
@@ -6266,6 +6402,7 @@ var PARTY = {
    "quote": "This small, agile bow bears a beautiful elven string, easy to draw but tough as steel.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "WPN_Shortbow"
@@ -6288,6 +6425,7 @@ var PARTY = {
    "quote": "Embroidered into the cloth: 'If you're reading this, you managed to bed or behead me. Either way, you got lucky.'",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Underwear_Astarion"
@@ -6310,6 +6448,7 @@ var PARTY = {
    "quote": "A once-fine shirt that's seen years of cuts, tears, and careful repairs. Clearly someone cares about looking good.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Camp_Body_Astarion"
@@ -6332,6 +6471,7 @@ var PARTY = {
    "quote": "Made of tough, well-worn leather, these boots have survived years of use, and can survive many more.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": null
@@ -6362,6 +6502,7 @@ var PARTY = {
    "quote": "This dagger's handle is smooth and light, its jagged blade sharpened into a thin, cruel edge.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "WPN_Dagger_1"
@@ -6384,6 +6525,7 @@ var PARTY = {
    "quote": "This collection of hooks, picks, and wrenches is extensive enough to pick any lock - if you've got the necessary skills.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": null
@@ -6406,6 +6548,7 @@ var PARTY = {
    "quote": "The pale sludge within this bottle doesn't pour easily, oozing out in fatty clumps instead.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_GreaseBottle"
@@ -6435,6 +6578,7 @@ var PARTY = {
    "quote": "This crossbow’s cast iron latch is mottled with blooms of rust.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "WPN_LightCrossbow"
@@ -6457,6 +6601,7 @@ var PARTY = {
    "quote": "A scrap of paper lined with furtive, looping notes.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -6479,6 +6624,7 @@ var PARTY = {
    "quote": "This aged tome's corners are mossy and alive with tiny insects.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -6501,6 +6647,7 @@ var PARTY = {
    "quote": "This dye will make even iron shine like the sun.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Dye_Golden"
@@ -6523,6 +6670,7 @@ var PARTY = {
    "quote": "Vapour curls off the point of the arrowhead like breath on a winter day.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_ArrowOfIce"
@@ -6545,6 +6693,7 @@ var PARTY = {
    "quote": "A splash of the sacred for those in need.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_HolyWaterFlask"
@@ -6567,6 +6716,7 @@ var PARTY = {
    "quote": "Printed on delicate paper, this journal records Rian Forbeck's travels across the land.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "BOOK_GEN_World_ApproachableEast6"
@@ -6595,6 +6745,7 @@ var PARTY = {
    "quote": "It is said tridents were brought to the surface when Umberlee threw a Triton prince who scorned her onto Faerûn's shores.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "WPN_Trident"
@@ -6622,6 +6773,7 @@ var PARTY = {
    "quote": "A farming tool with a wicked edge, spilling blood and grain with equal ease.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "WPN_Sickle"
@@ -6651,6 +6803,7 @@ var PARTY = {
    "quote": "A common and effective sword, carried by adventurers, thieves, and watchmen alike.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "WPN_Shortsword"
@@ -6673,6 +6826,12 @@ var PARTY = {
    "quote": "Putting on this hat is somehow enough to lift your spirits.",
    "desc": null,
    "special": null,
+   "passives": [
+    {
+     "name": "Soothing Songs",
+     "text": "When you inspire an ally using Bardic Inspiration, they also regain 1d6 Hit Points."
+    }
+   ],
    "stealthDis": false,
    "dexCap": null,
    "stats": "MAG_Bard_HealingBardicInspiration_Hat"
@@ -6695,6 +6854,7 @@ var PARTY = {
    "quote": "Dark, messy stains line the armholes of the well-used leather breastplate.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Bard"
@@ -6725,6 +6885,12 @@ var PARTY = {
    "quote": "A heavy haft and wide blade belie the speed of this weapon. It parts the air as swiftly as any dueling sabre.",
    "desc": null,
    "special": null,
+   "passives": [
+    {
+     "name": "Nimble Attack",
+     "text": "When the wielder hits an enemy with this weapon, they gain Momentum for 2 turns."
+    }
+   ],
    "stealthDis": false,
    "dexCap": null,
    "stats": "MAG_Mobility_MomentumOnAttack_Scimitar"
@@ -6754,6 +6920,7 @@ var PARTY = {
    "quote": "A common and effective sword, carried by adventurers, thieves, and watchmen alike.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "WPN_Shortsword"
@@ -6776,6 +6943,7 @@ var PARTY = {
    "quote": "This silver band is inlaid with onyx and tempered to a sharpened point. Beautiful, but dangerous.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Ring_I_Silver_A"
@@ -6798,6 +6966,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": null
@@ -6820,6 +6989,12 @@ var PARTY = {
    "quote": "It is said the Speedy Lightfeet were the first of many lightning inventions made by Yrre the Sparkstruck. The boots' old, frayed edges zap and crackle with even the slightest movement.",
    "desc": null,
    "special": "* Athletics +1",
+   "passives": [
+    {
+     "name": "Speedy Sparks",
+     "text": "When the wearer Dashes or takes a similar action in combat, they gain 3 Lightning Charges"
+    }
+   ],
    "stealthDis": false,
    "dexCap": null,
    "stats": "MAG_ChargedLightning_Dash_Boots"
@@ -6842,6 +7017,12 @@ var PARTY = {
    "quote": "Blessed by Priestess Gut, these gauntlets provide additional aid to any who bear the Absolute's mark upon their flesh.",
    "desc": null,
    "special": "* Sleight of Hand +1",
+   "passives": [
+    {
+     "name": "Absolute's Bane",
+     "text": "On a hit with a weapon attack, possibly inflict a -1d4 penalty to the target's Attack Rolls and Saving Throws."
+    }
+   ],
    "stealthDis": false,
    "dexCap": null,
    "stats": "DEN_RaidingParty_GoblinCaptain_Gloves"
@@ -6864,6 +7045,7 @@ var PARTY = {
    "quote": "Worked carefully into the locket's metal back are the words, 'Never dark again.'",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "DEN_Arabella_Locket"
@@ -6886,6 +7068,7 @@ var PARTY = {
    "quote": "Calishite emeralds are embedded in this heavy silver ring.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Ring_G_Silver_A"
@@ -6908,6 +7091,7 @@ var PARTY = {
    "quote": "A violin of cedar and burled walnut. The pegs are a little scuffed, the strings thin and worn, but the song from this instrument would still ring clear and true.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Instrument_Violin"
@@ -6930,6 +7114,7 @@ var PARTY = {
    "quote": "Patchwork and threadbare, these clothes practically dangle off their wearer.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Vanity_Body_Refugee_Green"
@@ -6957,6 +7142,7 @@ var PARTY = {
    "quote": "A rusted fishing harpoon, repurposed as a weapon.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "WPN_Javelin"
@@ -6979,6 +7165,7 @@ var PARTY = {
    "quote": "Huge improbable peaks elude the prowling of this mist, known as tigermist in Faerûnian folklore for its strange padding quality.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Painting_Landscape_F"
@@ -7001,6 +7188,7 @@ var PARTY = {
    "quote": "Lupperdiddle Swires, Gnomish Adventurer, could reportedly jump twenty feet in the air. He was about the size of a bantam hen.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ALCH_Solution_Potion_Jump"
@@ -7023,6 +7211,7 @@ var PARTY = {
    "quote": "A durable backpack, made for someone of small stature. Acrid black powder stains the canvas, and one of the leather straps in badly singed.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Backpack"
@@ -7045,6 +7234,7 @@ var PARTY = {
    "quote": "This leather bag is packed tight with acrid-smelling black grains.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Bag_BlackPowder"
@@ -7071,6 +7261,7 @@ var PARTY = {
    "quote": "An aged spear, its steel head nicked by the blows of a dozen battles.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "WPN_Spear"
@@ -7093,6 +7284,7 @@ var PARTY = {
    "quote": "The remainder of a spear shaft, snapped cleanly in the middle.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "Quest_FOR_BrokenSpear_Shaft"
@@ -7115,6 +7307,7 @@ var PARTY = {
    "quote": "A collection of hooks, blades, shears, and everything else needed to deal with potentially deadly traps.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Kit_TrapDisarm"
@@ -7137,6 +7330,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Kit_ThievesTools"
@@ -7159,6 +7353,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Scroll_RayOfFrost"
@@ -7181,6 +7376,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Scroll_RayOfSickness"
@@ -7203,6 +7399,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Scroll_CrownOfMadness"
@@ -7225,6 +7422,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "PUZ_Key"
@@ -7247,6 +7445,7 @@ var PARTY = {
    "quote": "A singed silver key held by a long-dead corpse in a druid cave.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "PUZ_Key"
@@ -7269,6 +7468,7 @@ var PARTY = {
    "quote": "These boots are well-maintained and clean, though their soles are thin from wear.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Shoes_Barbarian"
@@ -7291,6 +7491,7 @@ var PARTY = {
    "quote": "This arrow is far more flexible than most - it can bend nearly in half without snapping.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_ArrowOfRicochet"
@@ -7313,6 +7514,7 @@ var PARTY = {
    "quote": "Black as the Styx, beautiful as a starless night.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_ArrowOfDarkness"
@@ -7342,6 +7544,7 @@ var PARTY = {
    "quote": "Fecund and revolting, the Abyss is not the worst place this has been.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "WPN_Dagger_Rusty"
@@ -7364,6 +7567,7 @@ var PARTY = {
    "quote": "Soft to the touch and covered with a thin layer of colourless slime.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_MindflayerBulb_Caustic"
@@ -7386,6 +7590,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Scroll_ProtectionFromEvilAndGood"
@@ -7408,6 +7613,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Scroll_CharmPerson"
@@ -7430,6 +7636,7 @@ var PARTY = {
    "quote": "Though it doesn't radiate any heat, this arrow's point will singe any flesh it touches.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_ArrowOfFire"
@@ -7452,6 +7659,7 @@ var PARTY = {
    "quote": "It's said when Shar walks upon the earth, she leaves a path of onyx behind her.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Onyx"
@@ -7474,6 +7682,7 @@ var PARTY = {
    "quote": "A draught for curing moderate injuries.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Potion_Healing_Greater"
@@ -7496,6 +7705,7 @@ var PARTY = {
    "quote": "This solution ripples and splashes of its own accord, almost like it's trying to escape the bottle.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Potion_Of_Speed"
@@ -7518,6 +7728,7 @@ var PARTY = {
    "quote": "Dirt-covered hands have left the grain in this shovel's wooden handle stained black.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Tool_Shovel"
@@ -7540,6 +7751,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Rag_Stacked_A"
@@ -7562,6 +7774,7 @@ var PARTY = {
    "quote": "Grey with accumulated road dust, these clothes are nothing special.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Vanity_Body_Refugee_Gray"
@@ -7584,6 +7797,7 @@ var PARTY = {
    "quote": "Whacked around more often than a clown in a tragedy.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Hat_Wizard_B"
@@ -7606,6 +7820,7 @@ var PARTY = {
    "quote": "Here a woman holds her duster with both hands, as if marketing it, not for consumption or purchase, but for appreciation of its fluffy purposeful shape so adroit at wiping away uncleanliness (a useful juxtaposition for the cleanliness of the image).",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "Painting_Portrait_Rectangle_E"
@@ -7628,6 +7843,7 @@ var PARTY = {
    "quote": "A childlike charcoal drawing of three stick figures.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -7650,6 +7866,7 @@ var PARTY = {
    "quote": "A gawking yellow eye is pierced on this broken spear head.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "Quest_FOR_BrokenSpear_Head"
@@ -7672,6 +7889,7 @@ var PARTY = {
    "quote": "Gazing through the glass bottle, everything seems shrunken and contracted - almost gaunt.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ALCH_Solution_Oil_Reduce"
@@ -7694,6 +7912,12 @@ var PARTY = {
    "quote": "The snug fit of these gloves resist a balled fist - as if favouring the open hand of peace.",
    "desc": null,
    "special": null,
+   "passives": [
+    {
+     "name": "Ever Vigilant",
+     "text": "When the wearer chooses to End their Rage, they gain 15 temporary hit points."
+    }
+   ],
    "stealthDis": false,
    "dexCap": null,
    "stats": "MAG_Rage_TempHPOnExit_Gloves"
@@ -7720,6 +7944,7 @@ var PARTY = {
    "quote": "More of this morningstar's iron spikes are bent than not.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "WPN_Morningstar"
@@ -7742,6 +7967,7 @@ var PARTY = {
    "quote": "Despite fitting easily in your hand, this rough stone has a good weight to it.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_ThrowingRock"
@@ -7764,6 +7990,7 @@ var PARTY = {
    "quote": "Inky notes slash across the margin of this particular scroll, the angle of the handwriting suggesting urgency. Perhaps warning.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -7786,6 +8013,7 @@ var PARTY = {
    "quote": "For the discerning raconteur, spinner of stories, and peacockish personality.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Hat_MuffinHat_B"
@@ -7808,6 +8036,7 @@ var PARTY = {
    "quote": "This armour was forged to Vlaakith's standards under the exacting eye of a githyanki smith.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": true,
    "dexCap": "2",
    "stats": "ARM_HalfPlate_Body_Githyanki"
@@ -7837,6 +8066,7 @@ var PARTY = {
    "quote": "Silent flames surge the length of the blade as soon as it clears the scabbard.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "MAG_Fire_AlwaysDippedInFire_Greatsword"
@@ -7866,6 +8096,7 @@ var PARTY = {
    "quote": "Carved enchantments span the length of this supple bow.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "WPN_Longbow"
@@ -7888,6 +8119,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": null
@@ -7910,6 +8142,12 @@ var PARTY = {
    "quote": "The back bears an inscription under a delicate crescent moon. 'You're a novice no more, Robin. Only right you should carry a little of our Lady's light with you.'",
    "desc": null,
    "special": null,
+   "passives": [
+    {
+     "name": "Writhing Dance",
+     "text": "When the wearer has 50% hit points or less, they don't provoke Attacks of Opportunity."
+    }
+   ],
    "stealthDis": false,
    "dexCap": null,
    "stats": "MAG_LowHP_IgnoreAttackOfOpportunity_Amulet"
@@ -7932,6 +8170,7 @@ var PARTY = {
    "quote": "A fine stone for carving, often found at the base of volcanoes.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Agate"
@@ -7954,6 +8193,7 @@ var PARTY = {
    "quote": "A precious mineral from the Sea of Fallen Stars, cherished by sovereigns and stonecarvers alike.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Jade"
@@ -7983,6 +8223,7 @@ var PARTY = {
    "quote": "A rogue's favourite toy.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "WPN_Dagger"
@@ -8005,6 +8246,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -8027,6 +8269,7 @@ var PARTY = {
    "quote": "A plain, unadorned note.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -8049,6 +8292,7 @@ var PARTY = {
    "quote": "Dark, messy stains line the armholes of the well-used leather breastplate.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ARM_Leather_Body"
@@ -8071,6 +8315,7 @@ var PARTY = {
    "quote": "Even unlit, these sticks emit a sweet sandalwood smell.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Incense_B"
@@ -8093,6 +8338,7 @@ var PARTY = {
    "quote": "Even unlit, these sticks emit a sweet sandalwood smell.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -8115,6 +8361,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_InkPot"
@@ -8137,6 +8384,7 @@ var PARTY = {
    "quote": "Even unlit, these sticks emit a sweet sandalwood smell.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Incense"
@@ -8159,6 +8407,7 @@ var PARTY = {
    "quote": "This Oil of accuracy helps your weapon slip through the tiniest of cracks in an enemy's defences.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "ALCH_Solution_Oil_AttackBuff"
@@ -8181,6 +8430,7 @@ var PARTY = {
    "quote": "The emerald hue of this toxin is vivid and baleful as a sunrise over a swamp.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "Solution_Toxin_Basic"
@@ -8203,6 +8453,7 @@ var PARTY = {
    "quote": "Corrodes and disfigures whatever it touches.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_ArrowOfAcid"
@@ -8225,6 +8476,7 @@ var PARTY = {
    "quote": "Named by a cleric of Loviatar for her own amusement.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_ArrowOfWraithsEmbrace"
@@ -8247,6 +8499,7 @@ var PARTY = {
    "quote": "Part 2 of the Basics of Alchemy series by Haskinn Xhesilaphin, a descaled dragonborn who lived a life of difficult pain and commendable selflessness.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -8269,6 +8522,7 @@ var PARTY = {
    "quote": "Pleasantly cool to the touch. A layer of frost coats the inside of the bottle.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Potion_Of_Fire_Resistance"
@@ -8291,6 +8545,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "Cup_Metal_C"
@@ -8313,6 +8568,7 @@ var PARTY = {
    "quote": "In this scene a brook flows over stones into a large river cutting like a misty serpent through a series of sloping valleys.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Painting_Landscape_A"
@@ -8335,6 +8591,7 @@ var PARTY = {
    "quote": "Even unlit, these sticks emit a sweet sandalwood smell.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Incense"
@@ -8357,6 +8614,7 @@ var PARTY = {
    "quote": "This locket opens to reveal an intricate illustration of a stone tower. The words 'Elturel: Strength in Unity' are inscribed across the top.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -8379,6 +8637,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": null
@@ -8401,6 +8660,7 @@ var PARTY = {
    "quote": "A notebook with cultivation techniques for a variety of plants.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -8423,6 +8683,7 @@ var PARTY = {
    "quote": "A collection of children's rhymes about the gods Azuth, Bane, and Beshaba.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "BOOK_GEN_Gods_AforAzuth2"
@@ -8445,6 +8706,7 @@ var PARTY = {
    "quote": "The back cover of this book proudly proclaims: 'The most famed and comprehensive beginner's guide to all things alchemy, in a beautiful 50th anniversary edition. Now with foreword by Adynn Ilvar.'",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "BOOK_Alchemy_ExtractsRuleOfThree"
@@ -8467,6 +8729,7 @@ var PARTY = {
    "quote": "A detailed record of the travellers sighted in Moonhaven village.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -8489,6 +8752,7 @@ var PARTY = {
    "quote": "A compendium of dark arcana.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": ""
@@ -8511,6 +8775,7 @@ var PARTY = {
    "quote": "A dense academic volume, printed with no eye for design or delight.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "BOOK_GEN_World_FringePhilosophy5"
@@ -8533,6 +8798,7 @@ var PARTY = {
    "quote": "A faded handbill advertising the works of the Sharptongue Travelling Troupe.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "BOOK_GEN_History_FallofNetherilPlay"
@@ -8555,6 +8821,7 @@ var PARTY = {
    "quote": "This pamphlet is written in simple, bold script for ease of reading, and has no signature save a black circle at the bottom.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "BOOK_GEN_Gods_SharSeluneConflict"
@@ -8577,6 +8844,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Scroll_FeatherFall"
@@ -8599,6 +8867,7 @@ var PARTY = {
    "quote": "Hypnotic patterns swirl within this hazy potion.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Potion_Sleep"
@@ -8621,6 +8890,7 @@ var PARTY = {
    "quote": "This concoction appears rather chewable, thick as it is with herbs and roots.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Antitoxin"
@@ -8643,6 +8913,7 @@ var PARTY = {
    "quote": "This alchemical tool has seen years of use, its metal frame well-rusted and its glass stained a dozen shades of sapphire.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Laboratory_Glass"
@@ -8665,6 +8936,7 @@ var PARTY = {
    "quote": "Extracted from a basilisk's gullet, this thick, grey oil swirls slowly in its container.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Oil_Of_The_Basilisk"
@@ -8687,6 +8959,7 @@ var PARTY = {
    "quote": "A thick glass bottle, meticulously shaped to resist fire and distribute heat evenly.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Laboratory_Glass"
@@ -8709,6 +8982,7 @@ var PARTY = {
    "quote": "A thick glass bottle, meticulously shaped to resist fire and distribute heat evenly.",
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_Laboratory_Glass"
@@ -8731,6 +9005,7 @@ var PARTY = {
    "quote": null,
    "desc": null,
    "special": null,
+   "passives": null,
    "stealthDis": false,
    "dexCap": null,
    "stats": "OBJ_InkPot"
@@ -9170,7 +9445,7 @@ var SPELLS = {"Hold Person":{"title":"Hold Person","type":"spell","level":"2","s
 var EXTRA = { "MAG_Fire_AlwaysDippedInFire_Greatsword": { dmg: '+ 1d4 Fire', props: ['Always burning'] } };
 (function () {
   var CH = PARTY.chars, IT = PARTY.items;
-  var SLOTS = [[0,'Head','e-head'],[11,'Amulet','e-amulet'],[2,'Cloak','e-cloak'],[1,'Armour','jerkin'],[10,'Gloves','e-gloves'],[9,'Boots','boots'],[7,'Ring','e-ring'],[12,'Ring','e-ring'],[3,'Main hand','sword'],[4,'Off hand','e-shield'],[5,'Ranged','bow'],[16,'Instrument','violin']];
+  var SLOTS = [[0,'Head','e-head'],[11,'Amulet','e-amulet'],[2,'Cloak','e-cloak'],[1,'Armour','jerkin'],[10,'Gloves','e-gloves'],[9,'Boots','boots'],[7,'Ring','e-ring'],[12,'Ring','e-ring'],[3,'Main hand','sword'],[4,'Off hand','e-shield'],[5,'Ranged','bow'],[6,'Ranged off hand','bow'],[16,'Instrument','violin']];
   var CAMP = [[17,'Camp outfit','jerkin'],[18,'Camp shoes','shoe'],[8,'Underwear','robe']];
   var tip = document.getElementById('tip'); var pinned = null, current = null;
   function svg(id) { return '<svg aria-hidden="true"><use href="#i-' + id + '"></use></svg>'; }
@@ -9183,7 +9458,12 @@ var EXTRA = { "MAG_Fire_AlwaysDippedInFire_Greatsword": { dmg: '+ 1d4 Fire', pro
     if (!c || !c.stats || slot == null) return '';
     var st = c.stats, str = mod(st[0]), dex = mod(st[1]), cha = mod(st[5]);
     if (it.damage) {
-      if (slot === 4) return first(c) + ': ' + it.damage + ' off-hand, no ability bonus to damage without Two-Weapon Fighting.';
+      if (slot === 4 || slot === 6) {
+        // College of Swords gives the Two-Weapon Fighting style, which adds the ability bonus to the off-hand hit too
+        var twf = c.sub === 'SwordsCollege' || (c.features || []).some(function (x) { return /Two-Weapon Fighting/i.test(x); });
+        var om = slot === 6 ? dex : Math.max(str, (it.props || []).indexOf('Finesse') >= 0 ? dex : str);
+        return first(c) + ': ' + it.damage + (twf ? ' ' + sgn(om) + ' off-hand (Two-Weapon Fighting adds ' + (slot === 6 || om === dex ? 'Dexterity' : 'Strength') + ').' : ' off-hand, no ability bonus to damage without Two-Weapon Fighting.');
+      }
       var m, ab, fin = (it.props || []).indexOf('Finesse') >= 0;
       if (c.sub === 'Hexblade' && slot === 3) { m = cha; ab = 'Charisma, via Bind Hexed Weapon'; }
       else if (slot === 5) { m = dex; ab = 'Dexterity'; }
@@ -9207,7 +9487,10 @@ var EXTRA = { "MAG_Fire_AlwaysDippedInFire_Greatsword": { dmg: '+ 1d4 Fire', pro
     var props = (it.props || []).slice().concat(ex.props || []); if (it.stealthDis) props.push('!Disadvantage on Stealth');
     if (props.length) x += '<hr><ul class="t-props">' + props.map(function (p) { return p.charAt(0) === '!' ? '<li class="bad">' + esc(p.slice(1)) + '</li>' : p === 'Always burning' ? '<li class="good">' + esc(p) + '</li>' : '<li>' + esc(p) + '</li>'; }).join('') + '</ul>';
     if (it.actions && it.actions.length) x += '<div class="t-head">Weapon actions</div><ul class="t-acts">' + it.actions.map(function (a) { var d = ACTIONS[a]; return '<li><button type="button" class="act" data-act="' + esc(a) + '" aria-expanded="false">' + (d ? '<img src="' + d.img + '" alt="">' : '') + esc(a) + '</button></li>'; }).join('') + '</ul>';
-    if (it.special) x += '<p class="t-tip" style="border-left-color:#7fd36a">' + esc(it.special) + '</p>';
+    // bonuses ("Athletics +1", one per wiki bullet) and passives ("Speedy Sparks: When the wearer Dashes...") as the game shows them
+    var bonus = String(it.special || '').split(/\n|(?:^|\s)\*\s+/).map(function (s) { return s.replace(/^\*\s*/, '').trim(); }).filter(Boolean);
+    if (bonus.length) x += '<ul class="t-bonus">' + bonus.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>';
+    if (it.passives && it.passives.length) x += '<div class="t-passives">' + it.passives.map(function (p) { return '<p><b>' + esc(p.name) + '</b>' + esc(p.text) + '</p>'; }).join('') + '</div>';
     if (it.quote) x += '<p class="t-flav">"' + esc(it.quote) + '"</p>';
     var n = NOTES[cid + ':' + tpl]; if (n) x += '<p class="t-tip">' + esc(n) + '</p>';
     x += '<div class="t-foot"><span>Weight ' + esc(it.weight || '–') + '</span><span>' + esc(it.price || '') + '</span></div>';
@@ -9268,14 +9551,16 @@ var EXTRA = { "MAG_Fire_AlwaysDippedInFire_Greatsword": { dmg: '+ 1d4 Fire', pro
   function slotEl(cid, slot, label, glyph, tpl) {
     var it = tpl && IT[tpl] && IT[tpl].name !== 'Unknown item' ? IT[tpl] : null;
     var el = document.createElement(it ? 'button' : 'div');
-    el.className = 'eslot' + (it ? ' on' : '') + (it && it.rarity === 'uncommon' ? ' r-unc-b' : '');
+    var RB = { uncommon: ' r-unc-b', rare: ' r-rare-b', 'very rare': ' r-vrare-b', legendary: ' r-leg-b', story: ' r-story-b' };
+    el.className = 'eslot' + (it ? ' on' : '') + (it && RB[it.rarity] || '');
     el.innerHTML = '<span class="ic">' + (it && it.img ? '<img class="icon" src="' + it.img + '" alt="">' : svg(glyph)) + '</span><span class="sn">' + esc(label) + '</span><span class="sv">' + esc(it ? it.name : 'Empty') + '</span>';
     if (it) { el.type = 'button'; el.setAttribute('data-tpl', tpl); el.setAttribute('data-slot', slot); el.setAttribute('data-char', cid); el.setAttribute('aria-pressed', 'false'); el.setAttribute('aria-label', label + ': ' + it.name + '. Show details'); wire(el); }
     return el;
   }
   Array.prototype.forEach.call(document.querySelectorAll('.equip[data-char]'), function (box) {
     var cid = box.getAttribute('data-char'), c = CH[cid]; if (!c) return;
-    SLOTS.forEach(function (s) { box.appendChild(slotEl(cid, s[0], s[1], s[2], c.equip[s[0]])); });
+    // the off-hand ranged slot (a second hand crossbow) only shows when something is in it
+    SLOTS.forEach(function (s) { if (s[0] === 6 && !c.equip[6]) return; box.appendChild(slotEl(cid, s[0], s[1], s[2], c.equip[s[0]])); });
   });
   Array.prototype.forEach.call(document.querySelectorAll('.camp[data-camp]'), function (box) {
     var cid = box.getAttribute('data-camp'), c = CH[cid]; if (!c) return;
