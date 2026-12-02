@@ -852,6 +852,40 @@ html.dv15 .switcher .wrap, html.dv2 .switcher .wrap { flex-wrap: wrap; overflow-
 /* Fun stats */
 /* one framed table; two columns of rows on wide screens */
 .fun { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; padding: 10px 22px; }
+/* Skills & proficiencies */
+.sk-wrap { padding: 18px 22px; }
+@media (max-width: 900px) { .sk-wrap { padding: 12px 14px; } }
+.sk-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 10px 24px; margin: 0 0 8px; }
+.sk-facts div { min-width: 0; }
+.sk-facts dt { font-family: var(--display); font-size: calc(11px * var(--fs, 1)); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); }
+.sk-facts dd { margin: 2px 0 0; color: var(--gold-hi); font-family: var(--display); font-size: calc(16px * var(--fs, 1)); }
+.sk-h { margin: 18px 0 8px; padding-bottom: 5px; border-bottom: 1px solid var(--gold); font-family: var(--display); font-weight: 600; font-size: calc(13px * var(--fs, 1)); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.sk-h small { font-family: var(--body, inherit); text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--ink-dim); font-size: calc(13px * var(--fs, 1)); margin-left: 8px; font-style: italic; }
+.sv-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 600px) { .sv-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sv-c { border: 1px solid var(--gold-lo); padding: 6px 4px; text-align: center; }
+.sv-c span { display: block; font-family: var(--display); font-size: calc(11px * var(--fs, 1)); letter-spacing: .14em; color: var(--ink-dim); }
+.sv-c b { font-family: var(--display); font-size: calc(18px * var(--fs, 1)); color: var(--ink); }
+.sv-c.pro { border-color: var(--gold); background: rgba(201,164,92,.08); }
+.sv-c.pro b { color: var(--gold-hi); }
+.sk-grid { columns: 2; column-gap: 32px; }
+@media (max-width: 900px) { .sk-grid { columns: 1; } }
+html.dv15 .sk-grid, html.dv2 .sk-grid { columns: 1; }
+.sk-grp { break-inside: avoid; margin-bottom: 12px; }
+.sk-grp h4 { margin: 0 0 4px; font-family: var(--display); font-size: calc(12px * var(--fs, 1)); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); }
+.sk-grp h4 span { color: var(--gold); margin-left: 6px; }
+.sk-grp ul { list-style: none; margin: 0; padding: 0; }
+.sk-grp li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) 3em; grid-template-areas: "m n v" ". s s"; align-items: baseline; padding: 4px 0; border-bottom: 1px solid rgba(110,90,51,.25); cursor: help; }
+.sk-grp li .sk-m { grid-area: m; color: var(--gold); font-size: calc(11px * var(--fs, 1)); letter-spacing: -.1em; }
+.sk-grp li .sk-n { grid-area: n; color: var(--ink-dim); }
+.sk-grp li b { grid-area: v; text-align: right; font-family: var(--display); font-size: calc(16px * var(--fs, 1)); color: var(--ink); }
+.sk-grp li small { grid-area: s; color: var(--ink-dim); font-size: calc(12px * var(--fs, 1)); font-style: italic; opacity: .8; }
+.sk-grp li.pro .sk-n, .sk-grp li.exp .sk-n { color: var(--ink); }
+.sk-grp li.pro b, .sk-grp li.exp b { color: var(--gold-hi); }
+.sk-profs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0 28px; }
+.sk-profs p { margin: 0; color: var(--ink); }
+.sk-arm { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
+.sk-arm .yes { color: #9ed68d; } .sk-arm .no { color: var(--ink-dim); opacity: .7; }
 @media (max-width: 900px) { .fun { grid-template-columns: minmax(0, 1fr); padding: 6px 14px; } }
 html.dv15 .fun, html.dv2 .fun { grid-template-columns: minmax(0, 1fr); }
 nav.toc a.line-start::before { display: none; }
@@ -2135,6 +2169,57 @@ var PARTY = {
    "hp": 14,
    "maxHp": 14,
    "level": 2,
+   "background": {
+    "key": "Sage",
+    "name": "Sage",
+    "skills": [
+     "Arcana",
+     "History"
+    ]
+   },
+   "skillPicks": [
+    "Persuasion",
+    "Insight",
+    "Investigation"
+   ],
+   "expertise": [],
+   "feats": [],
+   "cls": "Wizard",
+   "sub": null,
+   "race": "Human",
+   "profs": {
+    "race": "Human",
+    "darkvision": null,
+    "saves": [
+     "INT",
+     "WIS"
+    ],
+    "armour": [
+     "Light",
+     "Shields"
+    ],
+    "weapons": [
+     "Daggers",
+     "Quarterstaffs",
+     "Light crossbows",
+     "Spears",
+     "Pikes",
+     "Halberds",
+     "Glaives"
+    ],
+    "other": [
+     "Carry more (Human Versatility)"
+    ],
+    "skills": {
+     "Arcana": "Sage background",
+     "History": "Sage background",
+     "Persuasion": "Picked",
+     "Insight": "Picked",
+     "Investigation": "Picked"
+    },
+    "expertise": [],
+    "jack": false
+   },
    "approval": {
     "azurae": 6,
     "nyx": 1,
@@ -2249,6 +2334,54 @@ var PARTY = {
    "hp": 0,
    "maxHp": 12,
    "level": 1,
+   "background": {
+    "key": "Soldier",
+    "name": "Soldier",
+    "skills": [
+     "Athletics",
+     "Intimidation"
+    ]
+   },
+   "skillPicks": [
+    "Survival",
+    "Acrobatics"
+   ],
+   "expertise": [],
+   "feats": [],
+   "cls": "Fighter",
+   "race": "Githyanki",
+   "profs": {
+    "race": "Githyanki",
+    "darkvision": null,
+    "saves": [
+     "STR",
+     "CON"
+    ],
+    "armour": [
+     "Light",
+     "Medium",
+     "Heavy",
+     "Shields"
+    ],
+    "weapons": [
+     "Simple weapons",
+     "Martial weapons",
+     "Greatswords",
+     "Longswords",
+     "Shortswords"
+    ],
+    "other": [
+     "Astral Knowledge"
+    ],
+    "skills": {
+     "Athletics": "Soldier background",
+     "Intimidation": "Soldier background",
+     "Survival": "Picked",
+     "Acrobatics": "Picked"
+    },
+    "expertise": [],
+    "jack": false
+   },
    "approval": {
     "azurae": 0,
     "nyx": 0,
@@ -2309,6 +2442,54 @@ var PARTY = {
    "hp": 17,
    "maxHp": 17,
    "level": 2,
+   "background": {
+    "key": "Acolyte",
+    "name": "Acolyte",
+    "skills": [
+     "Insight",
+     "Religion"
+    ]
+   },
+   "skillPicks": [
+    "Medicine",
+    "History"
+   ],
+   "expertise": [],
+   "feats": [],
+   "cls": "Cleric",
+   "sub": "TrickeryDomain",
+   "race": "HalfElf_High",
+   "profs": {
+    "race": "Half-Elf",
+    "darkvision": "12 m",
+    "saves": [
+     "WIS",
+     "CHA"
+    ],
+    "armour": [
+     "Light",
+     "Medium",
+     "Shields"
+    ],
+    "weapons": [
+     "Simple weapons",
+     "Spears",
+     "Pikes",
+     "Halberds",
+     "Glaives"
+    ],
+    "other": [
+     "Fey Ancestry"
+    ],
+    "skills": {
+     "Insight": "Acolyte background",
+     "Religion": "Acolyte background",
+     "Medicine": "Picked",
+     "History": "Picked"
+    },
+    "expertise": [],
+    "jack": false
+   },
    "approval": {
     "nyx": 0,
     "azurae": 11,
@@ -2424,6 +2605,55 @@ var PARTY = {
    "hp": 10,
    "maxHp": 10,
    "level": 1,
+   "background": {
+    "key": "FolkHero",
+    "name": "Folk Hero",
+    "skills": [
+     "Animal Handling",
+     "Survival"
+    ]
+   },
+   "skillPicks": [
+    "Persuasion",
+    "Arcana",
+    "Intimidation"
+   ],
+   "expertise": [],
+   "feats": [],
+   "cls": "Warlock",
+   "sub": "Fiend",
+   "race": "Human",
+   "profs": {
+    "race": "Human",
+    "darkvision": null,
+    "saves": [
+     "WIS",
+     "CHA"
+    ],
+    "armour": [
+     "Light",
+     "Shields"
+    ],
+    "weapons": [
+     "Simple weapons",
+     "Spears",
+     "Pikes",
+     "Halberds",
+     "Glaives"
+    ],
+    "other": [
+     "Carry more (Human Versatility)"
+    ],
+    "skills": {
+     "Animal Handling": "Folk Hero background",
+     "Survival": "Folk Hero background",
+     "Persuasion": "Picked",
+     "Arcana": "Picked",
+     "Intimidation": "Picked"
+    },
+    "expertise": [],
+    "jack": false
+   },
    "approval": {
     "hagra": 0,
     "azurae": 1,
@@ -2514,6 +2744,60 @@ var PARTY = {
    "sub": "CircleOfStars",
    "race": "Dragonborn_Blue",
    "subregion": "PLA_Plains_SUB",
+   "background": {
+    "key": "GuildArtisan",
+    "name": "Guild Artisan",
+    "skills": [
+     "Insight",
+     "Persuasion"
+    ]
+   },
+   "skillPicks": [
+    "Animal Handling",
+    "Nature"
+   ],
+   "expertise": [],
+   "feats": [
+    {
+     "level": 4,
+     "name": "Ability Improvement"
+    }
+   ],
+   "profs": {
+    "race": "Blue Dragonborn",
+    "darkvision": null,
+    "saves": [
+     "INT",
+     "WIS"
+    ],
+    "armour": [
+     "Light",
+     "Medium",
+     "Shields"
+    ],
+    "weapons": [
+     "Clubs",
+     "Daggers",
+     "Javelins",
+     "Maces",
+     "Quarterstaffs",
+     "Scimitars",
+     "Sickles",
+     "Spears"
+    ],
+    "other": [
+     "Lightning resistance",
+     "Lightning Breath"
+    ],
+    "skills": {
+     "Insight": "Guild Artisan background",
+     "Persuasion": "Guild Artisan background",
+     "Animal Handling": "Picked",
+     "Nature": "Picked"
+    },
+    "expertise": [],
+    "jack": false
+   },
    "equip": {
     "0": "07914693-d6f6-40d2-8fe6-991c129d65da",
     "1": "9ab8b5fa-ba00-44d4-8c4a-50acd5fa62e3",
@@ -3037,6 +3321,68 @@ var PARTY = {
    "sub": "Swashbuckler",
    "race": "Elf_HighElf",
    "subregion": "PLA_Plains_SUB",
+   "background": {
+    "key": "Charlatan",
+    "name": "Charlatan",
+    "skills": [
+     "Deception",
+     "Sleight of Hand"
+    ]
+   },
+   "skillPicks": [
+    "Stealth",
+    "Acrobatics",
+    "Persuasion",
+    "Performance"
+   ],
+   "expertise": [
+    "Sleight of Hand",
+    "Stealth"
+   ],
+   "feats": [
+    {
+     "level": 4,
+     "name": "Magic Initiate Warlock"
+    }
+   ],
+   "profs": {
+    "race": "High Elf",
+    "darkvision": "12 m",
+    "saves": [
+     "DEX",
+     "INT"
+    ],
+    "armour": [
+     "Light"
+    ],
+    "weapons": [
+     "Simple weapons",
+     "Hand crossbows",
+     "Longswords",
+     "Rapiers",
+     "Shortswords",
+     "Shortbows",
+     "Longbows"
+    ],
+    "other": [
+     "Thieves' tools",
+     "Fey Ancestry: advantage against being charmed, magic can’t put you to sleep"
+    ],
+    "skills": {
+     "Deception": "Charlatan background",
+     "Sleight of Hand": "Charlatan background",
+     "Perception": "High Elf",
+     "Stealth": "Picked",
+     "Acrobatics": "Picked",
+     "Persuasion": "Picked",
+     "Performance": "Picked"
+    },
+    "expertise": [
+     "Sleight of Hand",
+     "Stealth"
+    ],
+    "jack": false
+   },
    "approval": {
     "azurae": 8,
     "nyx": 0,
@@ -3248,6 +3594,69 @@ var PARTY = {
    "sub": "SwordsCollege",
    "race": "Elf_HighElf",
    "subregion": "PLA_Plains_SUB",
+   "background": {
+    "key": "Entertainer",
+    "name": "Entertainer",
+    "skills": [
+     "Acrobatics",
+     "Performance"
+    ]
+   },
+   "skillPicks": [
+    "Deception",
+    "Intimidation",
+    "Persuasion"
+   ],
+   "expertise": [
+    "Performance",
+    "Perception"
+   ],
+   "feats": [
+    {
+     "level": 4,
+     "name": "Ability Improvement"
+    }
+   ],
+   "profs": {
+    "race": "High Elf",
+    "darkvision": "12 m",
+    "saves": [
+     "DEX",
+     "CHA"
+    ],
+    "armour": [
+     "Light",
+     "Medium"
+    ],
+    "weapons": [
+     "Simple weapons",
+     "Hand crossbows",
+     "Longswords",
+     "Rapiers",
+     "Shortswords",
+     "Scimitars",
+     "Shortbows",
+     "Longbows"
+    ],
+    "other": [
+     "Musical instruments",
+     "Fey Ancestry: advantage against being charmed, magic can’t put you to sleep",
+     "Fighting style (Two-Weapon Fighting or Duelling)"
+    ],
+    "skills": {
+     "Acrobatics": "Entertainer background",
+     "Performance": "Entertainer background",
+     "Perception": "High Elf",
+     "Deception": "Picked",
+     "Intimidation": "Picked",
+     "Persuasion": "Picked"
+    },
+    "expertise": [
+     "Performance",
+     "Perception"
+    ],
+    "jack": true
+   },
    "equip": {
     "0": "cfbd013c-f24d-4430-be13-d7bfafd48709",
     "1": "da345d08-2186-4e4a-857c-3fd6a104cec6",
@@ -3722,6 +4131,55 @@ var PARTY = {
    "sub": "Hexblade",
    "race": "HalfOrc",
    "subregion": "PLA_Plains_SUB",
+   "background": {
+    "key": "Outlander",
+    "name": "Outlander",
+    "skills": [
+     "Athletics",
+     "Survival"
+    ]
+   },
+   "skillPicks": [
+    "Investigation",
+    "Arcana"
+   ],
+   "expertise": [],
+   "feats": [
+    {
+     "level": 4,
+     "name": "Ability Improvement"
+    }
+   ],
+   "profs": {
+    "race": "Half-Orc",
+    "darkvision": "12 m",
+    "saves": [
+     "WIS",
+     "CHA"
+    ],
+    "armour": [
+     "Light",
+     "Medium",
+     "Shields"
+    ],
+    "weapons": [
+     "Simple weapons",
+     "Martial weapons"
+    ],
+    "other": [
+     "Relentless Endurance",
+     "Savage Attacks"
+    ],
+    "skills": {
+     "Athletics": "Outlander background",
+     "Survival": "Outlander background",
+     "Intimidation": "Half-Orc",
+     "Investigation": "Picked",
+     "Arcana": "Picked"
+    },
+    "expertise": [],
+    "jack": false
+   },
    "equip": {
     "0": "3d3c949f-8fff-4133-b12e-3c739dbd6428",
     "1": "38c63f49-3c50-46d0-90d3-68b247542c36",
@@ -9861,6 +10319,68 @@ var SAVE = { time: PARTY.saveTime };
         }).join('') + '</div></div>';
       p.parentNode.insertBefore(wd, p.nextSibling);
     } }
+})();
+/* SKILLS & PROFICIENCIES: built from PARTY on every refresh. Skill picks and expertise come from the save's level-up history
+   (levelup.js), background from the save, proficiencies from the class/subclass/race rules (rules.js). Totals use the save's
+   ability scores (gear included) + proficiency bonus (doubled for expertise, half for a bard's Jack of All Trades) + skill bonuses on worn gear. */
+(function () {
+  if (typeof PARTY === 'undefined') return;
+  var CH = PARTY.chars, IT = PARTY.items || {};
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var AB = ['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'], ABN = ['Strength', 'Dexterity', 'Constitution', 'Intelligence', 'Wisdom', 'Charisma'];
+  var GROUPS = [[0, ['Athletics']], [1, ['Acrobatics', 'Sleight of Hand', 'Stealth']], [3, ['Arcana', 'History', 'Investigation', 'Nature', 'Religion']],
+    [4, ['Animal Handling', 'Insight', 'Medicine', 'Perception', 'Survival']], [5, ['Deception', 'Intimidation', 'Performance', 'Persuasion']]];
+  var mod = function (v) { return Math.floor((v - 10) / 2); }, sgn = function (n) { return (n >= 0 ? '+' : '−') + Math.abs(n); };
+  Object.keys(CH).forEach(function (id) {
+    var c = CH[id], P = c.profs, sheet = document.getElementById('sheet-' + id); if (!P || !c.stats || !sheet) return;
+    var pb = c.prof || 2;
+    // "+N <Skill>" bonuses on worn gear (not camp clothes), e.g. The Speedy Lightfeet: Athletics +1
+    var gear = {};
+    Object.keys(c.equip || {}).forEach(function (slot) {
+      if (+slot >= 17) return; var it = IT[c.equip[slot]]; if (!it || !it.special) return;
+      String(it.special).replace(/([A-Z][A-Za-z' ]+?) \+(\d+)/g, function (m, sk, n) { sk = sk.trim(); (gear[sk] = gear[sk] || []).push({ n: +n, from: it.name }); return m; });
+    });
+    var row = function (sk, ai) {
+      var m = mod(c.stats[ai]), prof = !!P.skills[sk], exp = P.expertise.indexOf(sk) >= 0, parts = [ABN[ai] + ' ' + sgn(m)], t = m;
+      if (exp) { t += pb * 2; parts.push('expertise ' + sgn(pb * 2)); }
+      else if (prof) { t += pb; parts.push('proficient ' + sgn(pb) + ' (' + P.skills[sk] + ')'); }
+      else if (P.jack) { var h = Math.floor(pb / 2); t += h; parts.push('Jack of All Trades ' + sgn(h)); }
+      (gear[sk] || []).forEach(function (g) { t += g.n; parts.push(g.from + ' ' + sgn(g.n)); });
+      var mark = exp ? '<span class="sk-m exp" title="Expertise">◆◆</span>' : prof ? '<span class="sk-m pro" title="Proficient">◆</span>' : '<span class="sk-m"></span>';
+      return { t: t, html: '<li class="' + (exp ? 'exp' : prof ? 'pro' : '') + '" title="' + esc(parts.join(', ')) + '">' + mark + '<span class="sk-n">' + esc(sk) + '</span><b>' + sgn(t) + '</b><small>' + esc(parts.slice(1).join(' · ')) + '</small></li>', sk: sk };
+    };
+    var perc = null;
+    var skillsHtml = GROUPS.map(function (g) {
+      var rows = g[1].map(function (sk) { var r = row(sk, g[0]); if (sk === 'Perception') perc = r.t; return r.html; }).join('');
+      return '<div class="sk-grp"><h4>' + ABN[g[0]] + ' <span>' + sgn(mod(c.stats[g[0]])) + '</span></h4><ul>' + rows + '</ul></div>';
+    }).join('');
+    var saves = AB.map(function (a, i) {
+      var p = P.saves.indexOf(a) >= 0, t = mod(c.stats[i]) + (p ? pb : 0);
+      return '<div class="sv-c' + (p ? ' pro' : '') + '" title="' + esc(ABN[i] + ' saving throw' + (p ? ', proficient' : '')) + '"><span>' + a + '</span><b>' + sgn(t) + '</b></div>';
+    }).join('');
+    var has = function (k) { return P.armour.indexOf(k) >= 0; };
+    var armour = ['Light', 'Medium', 'Heavy', 'Shields'].map(function (k) { return '<li class="' + (has(k) ? 'yes' : 'no') + '">' + (has(k) ? '✓ ' : '✗ ') + k + (k === 'Shields' ? '' : ' armour') + '</li>'; }).join('');
+    var facts = [
+      ['Background', c.background ? c.background.name + ' (' + c.background.skills.join(', ') + ')' : '–'],
+      ['Proficiency bonus', sgn(pb)],
+      ['Darkvision', P.darkvision ? 'Yes, ' + P.darkvision : 'No'],
+      ['Passive Perception', perc != null ? 10 + perc : '–']
+    ].concat((c.feats || []).length ? [['Feats', c.feats.map(function (f) { return f.name + ' (level ' + f.level + ')'; }).join(', ')]] : []);
+    var sec = document.createElement('section'); sec.id = id + '-skills';
+    sec.innerHTML = '<div class="section-head"><span class="glyph">◆</span><h2>Skills &amp; proficiencies</h2></div>' +
+      '<div class="sk-wrap frame">' +
+        '<dl class="sk-facts">' + facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
+        '<h3 class="sk-h">Saving throws</h3><div class="sv-row">' + saves + '</div>' +
+        '<h3 class="sk-h">Skills <small>◆ proficient · ◆◆ expertise' + (P.jack ? ' · others get Jack of All Trades' : '') + '. Hover a skill to see how it adds up.</small></h3><div class="sk-grid">' + skillsHtml + '</div>' +
+        '<div class="sk-profs"><div><h3 class="sk-h">Armour</h3><ul class="sk-arm">' + armour + '</ul></div>' +
+        '<div><h3 class="sk-h">Weapons</h3><p>' + esc(P.weapons.join(', ') || 'None') + '</p></div>' +
+        (P.other.length ? '<div><h3 class="sk-h">Also</h3><p>' + esc(P.other.join(' · ')) + '</p></div>' : '') + '</div>' +
+      '</div>';
+    var after = document.getElementById(id + '-fun') || (sheet.querySelector('.equip') || {}).closest && sheet.querySelector('.equip').closest('section');
+    if (after && after.parentNode) after.parentNode.insertBefore(sec, after.nextSibling); else { var w = sheet.querySelector('main .wrap'); if (w) w.appendChild(sec); }
+    var toc = sheet.querySelector('nav.toc .wrap');
+    if (toc) { var a = document.createElement('a'); a.href = '#' + sec.id; a.textContent = 'Skills'; var funA = toc.querySelector('a[href="#' + id + '-fun"]'); if (funA && funA.nextSibling) toc.insertBefore(a, funA.nextSibling); else toc.appendChild(a); }
+  });
 })();
 /* KEPT CURRENT FROM PARTY on every refresh (no hand edits): the portrait gallery, the "you're here" act in Items to hunt,
    the level-path marker, items someone already owns, and companions who are behind on levels. */
