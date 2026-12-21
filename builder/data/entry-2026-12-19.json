@@ -1,0 +1,48 @@
+{
+ "title": "Goblins, Chickens and a Devil Called Karlach",
+ "date": "2026-12-19",
+ "save": "Forest - 3h 57m",
+ "since": "Forest - 3h 57m (8 Dec)",
+ "act": "Act 1",
+ "place": "The Defiled Temple",
+ "played": 52090,
+ "img": "journal/2026-12-19-temple.jpg",
+ "imgFrom": "save",
+ "caption": "Under the goblin camp in the Defiled Temple, with Selûne watching and Azurae reading up on the Nightsong.",
+ "story": [
+  "At the toll house on the Risen Road we finally met the devil the paladins of Tyr are hunting. She turned out to be a wounded tiefling called Karlach with a very big axe and a very short temper. She says the 'paladins' are really servants of the archdevil Zariel sent to drag her back to Avernus, and that the 'refugees' with them are cultists. We believed her, and Karlach joined us. Wyll, who promised to kill her, was back at camp at the time. We haven't met Anders yet.",
+  "Then we walked into the goblin camp. Volo was performing at swordpoint, so we got him out of his cage (Nyx put his guard down) and sent him to our camp, where he is now researching something. We won Krolla's chicken chase. Priestess Gut branded Nyx with the mark of the Absolute, which Nyx thinks is metal, and Gale read the scroll from the Thayan cellar and summoned Shovel, a quasit who is not happy to be here.",
+  "After that it all went wrong for the goblins. Priestess Gut, Dror Ragzlin and Minthara all died, and Nyx struck the killing blow on every one of them. Azurae took down twelve goblins, Spike and Grush the torturers among them, and we freed the torturers' prisoner. Hagra had the guards after her twice for trespassing and laid hands on Gut before the fight started. Sazza, the goblin we broke out of the grove, was on the wrong side, and Gale's spell finished her. We also learned that the bear in the goblins' cells is the druid Halsin.",
+  "Under the camp we solved the moon puzzle in the Defiled Temple, found a book called In Search of the Nightsong, and took the secret way down into the Underdark as far as the Selûnite outpost. The save leaves us back in the temple. With the three leaders dead, the grove is safe; the tieflings just need to hear it from us.",
+  "The goblin bosses kept lovely things. Nyx wears Gut's Absolute's Talisman, which actually works for her now she has the brand, and carries Dror's warhammer Faithbreaker. Azurae is in Luminous Armour with Gut's Absolute's Warboard, Minthara's Amulet of Misty Step and the Boots of Aid and Comfort, and has Minthara's Spidersilk Armour and her mace Xyanyde in the bag. Gale has the Watersparkers and the Amulet of Selûne's Chosen, and Hagra wears Dror's Gloves of the Growling Underdog. Eleven fights, 3h 13m of play, and the party has 2,645 gold. Hagra is on 9 HP and wants a long rest."
+ ],
+ "done": [
+  "Ask the Goblin Priestess for Help",
+  "Rescue Volo",
+  "Save the Goblin Sazza",
+  "Investigate Kagha"
+ ],
+ "next": [
+  "Find a Cure",
+  "Save the Refugees",
+  "Defeat the Goblins",
+  "Rescue the Druid Halsin",
+  "Travel through the Underdark",
+  "Hunt the Devil",
+  "Daughter of Darkness",
+  "The Wizard of Waterdeep (Origin)",
+  "Rescue the Grand Duke",
+  "Free the Artist",
+  "Search the Cellar",
+  "Get Help from Auntie Ethel",
+  "Embrace Your Potential"
+ ],
+ "notes": [],
+ "party": [
+  { "who": "davew", "text": "We met the big woman", "img": "journal/2026-12-19-davew-1.jpg", "kind": "drawing" },
+  { "who": "davew", "text": "We spawned Basket!", "img": "journal/2026-12-19-davew-2.jpg", "kind": "drawing" },
+  { "who": "davew", "text": "Chicken Chaser", "img": "journal/2026-12-19-davew-3.jpg", "kind": "drawing" },
+  { "who": "davew", "text": "We Rescued Volo", "img": "journal/2026-12-19-davew-4.jpg", "kind": "drawing" },
+  { "who": "davew", "text": "Nyx got branded, so metal", "img": "journal/2026-12-19-davew-5.jpg", "kind": "drawing" }
+ ]
+}

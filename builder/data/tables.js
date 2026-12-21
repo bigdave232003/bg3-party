@@ -1,0 +1,57 @@
+'use strict';
+// Game UUID -> name tables (BG3 data UUIDs as they appear in saves). Extend when a refresh reports an unknown UUID.
+module.exports = {
+  CLASS: {
+    'b4225a4b-4bbe-4d97-9e3c-4719dbd1487c': 'Warlock',
+    'a865965f-501b-46e9-9eaa-7748e8c04d09': 'Wizard',
+    '92cd50b6-eb1b-4824-8adb-853e90c34c90': 'Bard',
+    '114e7aee-d1d4-4371-8d90-8a2080592faf': 'Cleric',
+    '457d0a6e-9da8-4f95-a225-18382f0e94b5': 'Druid',
+    'd8cadb42-0ff9-4049-afaf-e5d78d06a399': 'Barbarian',
+    '721dfac3-92d4-41f5-b773-b7072a86232f': 'Fighter',
+  },
+  SUBCLASS: {
+    '8fb57960-eb92-48f5-b99d-ab36519e4d4f': 'Hexblade',
+    'c059dca1-c17d-4dce-8260-83ede5070eac': 'EvocationSchool',
+    'c4bd5252-d68a-4330-9431-5e8ab24c5f29': 'SwordsCollege',
+    '8866db28-7dda-4fd6-93ed-20eca16314f0': 'Fiend',
+    'b927a22a-d64b-48d6-bc7c-38c5f7f6a061': 'DeathDomain',
+    'f013d01b-3310-43f7-81bf-a51130442b5e': 'TrickeryDomain',
+    'fe416267-36f0-4346-90fc-4aeb7f25ec07': 'CircleOfStars',
+  },
+  RACE: {
+    '5c39a726-71c8-4748-ba8d-f768b3c11a91': 'HalfOrc',
+    '0eb594cb-8820-4be6-a58d-8be7a1a98fba': 'Human',
+    '4fda6bce-0b91-4427-901f-690c2d091c47': 'Elf_HighElf',
+    '30fafb0b-7c8b-4917-bd2a-536233b35d3c': 'HalfElf_High',
+    '2103e15a-1eae-4dc0-a9b7-3b96c3a08869': 'Dragonborn_Blue',
+    '88d0d219-9dcb-462b-aab6-ccf31eeee2e3': 'Tiefling_Zariel',
+    'bdf9b779-002c-4077-b377-8ea7c1faa795': 'Githyanki',
+  },
+  BACKGROUND: {
+    '5b1e726f-52bf-4e93-a798-9f93c067ee7f': 'Outlander',
+    '8807a6c6-d8cf-494b-aec2-cc01d7517a56': 'Sage',
+    '229775c9-3044-4779-a3bb-532c39238e03': 'Entertainer',
+    'efcb0b57-5d5a-4a54-a7b3-a618829fe379': 'FolkHero',
+    '76925f0b-3ec8-4f42-86a9-cd4f745af2ac': 'Charlatan',
+    '633aa4be-365f-4358-ba56-e2b85f9a88ec': 'Acolyte',
+    'e9aeac40-6c4e-4d81-9a24-e9eeb6208e85': 'GuildArtisan',
+    '1252a86e-9baa-4ccb-b8ce-2378ae006f0b': 'Soldier',
+  },
+  BACKGROUND_INFO: {
+    Outlander: { name: 'Outlander', skills: ['Athletics', 'Survival'] },
+    Sage: { name: 'Sage', skills: ['Arcana', 'History'] },
+    Entertainer: { name: 'Entertainer', skills: ['Acrobatics', 'Performance'] },
+    FolkHero: { name: 'Folk Hero', skills: ['Animal Handling', 'Survival'] },
+    Charlatan: { name: 'Charlatan', skills: ['Deception', 'Sleight of Hand'] },
+    Acolyte: { name: 'Acolyte', skills: ['Insight', 'Religion'] },
+    GuildArtisan: { name: 'Guild Artisan', skills: ['Insight', 'Persuasion'] },
+    Soldier: { name: 'Soldier', skills: ['Athletics', 'Intimidation'] },
+    Criminal: { name: 'Criminal', skills: ['Deception', 'Stealth'] },
+    Noble: { name: 'Noble', skills: ['History', 'Persuasion'] },
+    Urchin: { name: 'Urchin', skills: ['Sleight of Hand', 'Stealth'] },
+    Haunted: { name: 'Haunted One', skills: ['Medicine', 'Intimidation'] },
+  },
+  // feat UUID prefix (first 8 hex) -> name; level-up entries carry the full UUID
+  FEAT8: { d215b9ad: 'Ability Improvement', ed4e367d: 'War Caster' },
+};

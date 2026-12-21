@@ -1,0 +1,75 @@
+{
+ "profs": {
+  "karlach": {
+   "race": "Zariel Tiefling",
+   "darkvision": "12 m",
+   "saves": [
+    "STR",
+    "CON"
+   ],
+   "armour": [
+    "Light",
+    "Medium",
+    "Shields"
+   ],
+   "weapons": [
+    "Simple weapons",
+    "Martial weapons"
+   ],
+   "other": [
+    "Hellish Resistance: resistant to fire damage",
+    "Legacy of Avernus: Thaumaturgy cantrip",
+    "Unarmoured Defence: adds Constitution to AC without armour"
+   ],
+   "skills": {
+    "Athletics": "Outlander background",
+    "Survival": "Outlander background",
+    "Perception": "Picked",
+    "Intimidation": "Picked"
+   },
+   "expertise": [],
+   "jack": false
+  }
+ },
+ "quests": {
+  "PLA_PaladinsOfTyr": {
+   "title": "Hunt the Devil",
+   "main": false,
+   "parent": null,
+   "desc": "Karlach joined us. She told us she's being hunted by servants of Zariel who are pretending to be Paladins of Tyr. We need to deal with them.",
+   "img": "story/quests/Hunt_the_Devil_Quest.webp",
+   "wiki": "https://bg3.wiki/wiki/Hunt_the_Devil"
+  },
+  "GLO_PathToMoonrise_SUB_UnderdarkPath": {
+   "title": "Travel through the Underdark",
+   "main": false,
+   "parent": "GLO_Tadpole",
+   "desc": "We learned that the best way to get to Moonrise Towers is through the Underdark. Tunnels beneath the temple of Selûne will lead us there.",
+   "img": "story/quests/Enter_the_Underdark_Quest.webp",
+   "wiki": "https://bg3.wiki/wiki/Travel_through_the_Underdark"
+  },
+  "DEN_VoloAdventure": {
+   "title": "Rescue Volo",
+   "main": false,
+   "parent": null,
+   "desc": "We found Volo performing for the goblins under significant duress. He was led into the camp's interior by a guard - he clearly needs help.",
+   "img": "story/quests/Rescue_Volo_Quest.webp",
+   "wiki": "https://bg3.wiki/wiki/Rescue_Volo"
+  }
+ },
+ "places": {
+  "S_CAMP_WLDDUNABB_Area": {
+   "sub": "S_CAMP_WLDDUNABB_Area",
+   "name": "The Defiled Temple",
+   "area": "Shattered Sanctum",
+   "page": "Defiled_Temple",
+   "img": "story/places/Defiled_Temple.webp"
+  }
+ },
+ "items": {
+  "cfe4206d-0033-8301-3e3a-b2e98b737ca5": {
+   "name": "Small toy ball",
+   "type": "Misc"
+  }
+ }
+}
