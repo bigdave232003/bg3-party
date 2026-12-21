@@ -17,7 +17,7 @@ Then:
 
 1. **Warnings** from `extract.js`: add anything missing to `data/curated.json` (proficiency notes for a new companion, title/desc/img/wiki for a new quest, a new place), then rerun.
 2. **Journal entry**: write `data/entry-<date>.json` (same shape as the entries in `journal.json`). The main picture is the save's own screenshot (the `.WebP` inside the `.lsv`). Story facts come from the compare output, quest changes and the story flags (`lib/save.js` gives `flags` and `facts`).
-3. **Party pictures** from the journal inbox: `python sketch.py <in.jpg> ../journal/<date>-<who>-<n>.jpg --crop-bottom 0.15 --focus x,y`. Crop off subtitles and buttons, and point the focus at the subject. Add the submissions' `.json` names to `inbox-done.json`.
+3. **Party pictures and portraits** are generated with GenMedia (image-to-image) through the Hodor connector. See the `/bg3-refresh` command for prompts and sizes. Make a party picture for each new inbox screenshot, and a new painted portrait for each player character on every refresh (plus a `GALLERY` entry and the sheet hero image). Add the submissions' `.json` names to `inbox-done.json`. `sketch.py` is a last-resort placeholder only, not for publishing.
 4. **Inject**: `node inject.js ../index.html --party ../_build/party-new.json --journal <journal.json with the new entry first> --inbox <inbox-done.json>`.
 5. Open the page and check it (see "Testing"), then commit.
 
@@ -38,7 +38,8 @@ A new companion also needs a sheet in `index.html`, cloned from Wyll's, plus the
 | `fetch-names.js` | Real names of named NPCs from bg3.wiki (NPC pages list their internal `S_...` name) → `data/wiki-names.json`. |
 | `compare.js` | Field-by-field diff of two `PARTY` files. |
 | `inject.js` | Dumps or replaces the `PARTY`, `JOURNAL`, `GALLERY` and `INBOX_DONE` blocks in `index.html`. |
-| `sketch.py` | Turns a screenshot into a pen-and-watercolour sketch on torn parchment. |
+| `place-images.py` | Puts GenMedia images into the site: numbered portrait, GALLERY entry, hero and nav chip, or a 1600×893 journal drawing. |
+| `sketch.py` | Procedural parchment filter. Placeholder only; publish GenMedia images instead. |
 | `data/names.js` | Display names for spells, creatures, objects and crimes. |
 | `data/tables.js` | Class, subclass, race and background UUIDs. |
 | `data/curated.json` | Hand-written text the save can't provide. |
