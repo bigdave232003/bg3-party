@@ -63,3 +63,13 @@ Headless Edge runs the page and prints console output:
 ```
 
 Look for `Uncaught` in stderr. `--screenshot=<png> --window-size=1400,2400` shows a sheet.
+
+## Restoring on a new computer
+
+Everything needed lives in this repo, so a wiped machine can be set up again:
+
+1. Install Git, Node (v20+), Python 3 with `pip install pillow numpy`, and Claude Code.
+2. Clone: `git clone https://github.com/bigdave232003/bg3-party.git C:\Users\<you>\Desktop\Claude\bg3-party`
+3. Restore the slash command: copy `builder/bg3-refresh.command.md` to `%USERPROFILE%\.claude\commands\bg3-refresh.md`. Then fill in the two Drive paths, using Google Drive for desktop's `G:\.shortcut-targets-by-id\...` folders for **BaldursDaves** (saves) and **BG3 Journal Inbox**. They're kept out of this public repo.
+4. Install the Epic plugin bundle that provides the Hodor MCP (`fn-gameplay-plugin-bundle`). Run `/mcp`, sign in to Hodor, and make sure GenMedia access (SailPoint: "GenMedia Creative Studio Live") is still active.
+5. In Claude Code, say `/bg3-refresh` (or just "update").
