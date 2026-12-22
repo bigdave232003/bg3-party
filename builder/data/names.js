@@ -10,7 +10,7 @@ const PEOPLE = {
   S_GLO_Volo: 'Volo', S_GLO_JergalAvatar: 'Withers', S_FOR_Courier_Dog: 'Scratch',
   S_PLA_ZhentDungeon_Zhent07: 'Zhentarim agent',
   S_GOB_GoblinPriest: 'Priestess Gut', S_GOB_GoblinKing: 'Dror Ragzlin', S_GOB_DrowCommander: 'Minthara',
-  S_GOB_VoloGuard_000: "Volo's guard", S_GOB_GoblinPriestOgre: 'Polma', S_CRA_Escape_Mindflayer: 'Mind Flayer',
+  S_GOB_VoloGuard_000: "Volo's guard", S_WLD_PriestConqueringGod_001: 'Priest of the Absolute', S_GOB_GoblinPriestOgre: 'Polma', S_CRA_Escape_Mindflayer: 'Mind Flayer',
   S_PLA_DyingHyena_GnollPack_C_Fang_01: 'Gnoll',
 };
 const LEVEL = /^(S_)?(TUT|CRA|CHA|DEN|FOR|PLA|GOB|HAG|UND|SCL|MOO|SHA|CRE|WYR|LOW|BGO|CTY|GLO|CAMP|COL|HAV|INT|END|EPI|TWN|WLD)_/;
@@ -27,7 +27,7 @@ let WIKI = {}; try { WIKI = require('./wiki-names.json'); } catch (e) { /* none 
 const missingNames = new Set();
 // Generic creatures, named the way the game shows them.
 const KINDS = [
-  [/GnollPack|_Gnoll(_|$)|Flind_Gnoll/, 'Gnoll'], [/Hyena/, 'Hyena'], [/Owl_?Bear(?!_Dad)/i, 'Owlbear'], [/Owlbear_Dad/, 'Owlbear Mate'],
+  [/GnollPack|_Gnoll(_|$)|Flind_Gnoll/, 'Gnoll'], [/Hyena/, 'Hyena'], [/Harpy/, 'Harpy'], [/Owl_?Bear(?!_Dad)/i, 'Owlbear'], [/Owlbear_Dad/, 'Owlbear Mate'],
   [/Bottomless_SpiderQueen/, 'Phase Spider Matriarch'], [/PhaseSpider/, 'Phase Spider'], [/Bottomless_Spider_|_Spider_\d/, 'Spider'], [/Ettercap/, 'Ettercap'],
   [/IntDevourer|Intellect_?Dev/, 'Intellect Devourer'], [/ZhentDungeon_Dog/, 'Zhentarim dog'], [/ZhentDungeon_Zhent|ZhentShipment_Agent|ZhentarimGuard/, 'Zhentarim agent'],
   [/Ambush_Goblins|PatrollingGoblin|DeadGoblin(?!Raider)/, 'Goblin'], [/GoblinRaider_Worg|_Worg/, 'Worg'], [/GoblinRaider_Bugbear/, 'Bugbear'], [/GoblinRaider/, 'Goblin Raider'],

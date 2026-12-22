@@ -1,0 +1,52 @@
+{
+ "title": "A Party at the Grove, and Anders Gets What's Coming",
+ "date": "2026-12-22",
+ "save": "The Risen Road - 15h 35m",
+ "since": "Forest - 3h 57m (19 Dec)",
+ "act": "Act 1",
+ "place": "The Risen Road",
+ "played": 61885,
+ "img": "journal/2026-12-22-risen-road.jpg",
+ "imgFrom": "save",
+ "caption": "The toll house on the Risen Road, after the 'paladins of Tyr' found out what a real devil-hunter looks like.",
+ "story": [
+  "With their three bosses dead, the goblins who were left in the camp didn't last long either. Grat the trader, Gurgon the ogre, the guards on the gate, Zurk and the kids at the wolf pens, and a whole crowd of partygoers all went down. Azurae alone took out eight of them, Krolla included, so there will be no more chicken chases. Gale flattened the ogre, and Hagra and Nyx shared most of the rest. Two priests of the Absolute fell too: Hagra killed Brynna and Azurae saw off the other.",
+  "Then we finally let the bear out. The bear in the goblins' cells really was Halsin, First Druid of the Emerald Grove, and he thanked us through the bars while Azurae poked her head in for a closer look. Back at the grove Rath paid up for saving him, the tieflings threw a proper party for us, and then they packed their carts and left the grove safely. Nyx gave them a send-off on the road and drew quite a crowd, a couple of oxen included. Halsin says he'll find us at camp. He also told us the way to Moonrise Towers is either down through the Underdark or over the mountain pass, and that the symbol on Shadowheart's artefact belongs to the Justiciars, servants of Shar.",
+  "The party had its moments. Hagra tried her luck and struck out, and Astarion laughed in her face about it. Down on the beach we followed the strange singing and killed every harpy there, though we were too late to save the boy they had lured in.",
+  "Karlach had a big night. Dammon the tiefling smith worked on her infernal engine, and she says she feels less 'changeable' now, though still as hot as Hell. She also paid Withers for a fresh start and came back as a Vengeance Paladin with Great Weapon Master. Gale handed his place in the party to her.",
+  "Finally we went back to the toll house on the Risen Road to settle things with the 'paladins of Tyr'. Anders, who is every bit as smug as you'd expect, killed Nyx. It was barely an inconvenience, because Withers had her back on her feet for 200 gold. Karlach cut down Anders and Trynn herself, Azurae finished Cyrel, and Zariel's hunters are gone for good. Karlach took Anders' Sword of Justice and told us Avernus was never her home, only her prison, and she is never going back.",
+  "On the gear front, Nyx is now in Minthara's Spidersilk Armour and plays the Spider's Lyre with a Hand Crossbow +1 at her hip. Azurae swapped to the Boots of Striding. Karlach wears the Helmet of Smiting, Chain Mail +1, Springstep Boots, Fleetfingers and Gale's Amulet of Selûne's Chosen. We also learned the Grand Duke was taken to Moonrise Towers. That was six fights in 2h 43m of play, and the party has 3,354 gold."
+ ],
+ "done": [
+  "Defeat the Goblins",
+  "Rescue the Druid Halsin",
+  "Save the First Druid",
+  "Save the Refugees",
+  "Investigate the Beach",
+  "Hunt the Devil"
+ ],
+ "next": [
+  "Find a Cure",
+  "Travel to Moonrise Towers",
+  "Travel through the Underdark",
+  "Travel through the Mountain Pass",
+  "Rescue the Grand Duke",
+  "Daughter of Darkness",
+  "The Wizard of Waterdeep (Origin)",
+  "Free the Artist",
+  "Rescue the Trapped Man",
+  "Search the Cellar",
+  "Get Help from Auntie Ethel",
+  "Finish the Masterwork Weapon",
+  "Embrace Your Potential"
+ ],
+ "notes": [],
+ "party": [
+  { "who": "davew", "text": "Azurae poking her head through while rescuing Halsin", "img": "journal/2026-12-22-davew-1.jpg", "kind": "drawing" },
+  { "who": "davew", "text": "Karlach got an engine upgrade", "img": "journal/2026-12-22-davew-2.jpg", "kind": "drawing" },
+  { "who": "davew", "text": "Nyx drew a crowd - even a couple of Ox", "img": "journal/2026-12-22-davew-3.jpg", "kind": "drawing" },
+  { "who": "davew", "text": "Hagar striking out", "img": "journal/2026-12-22-davew-4.jpg", "kind": "drawing" },
+  { "who": "davew", "text": "Asterion laughing in Hagar's face", "img": "journal/2026-12-22-davew-5.jpg", "kind": "drawing" },
+  { "who": "davew", "text": "Smug prick. Killed Nyx. Barely an inconvenience", "img": "journal/2026-12-22-davew-6.jpg", "kind": "drawing" }
+ ]
+}

@@ -220,7 +220,10 @@ const prevW = prev.withers || {};
 const respecs = Object.assign({}, prevW.respecs || {});
 for (const [id, c] of Object.entries(chars)) {
   const p = prevChars[id]; if (!p) continue;
-  const changed = p.level === c.level && (p.cls !== c.cls || p.sub !== c.sub || JSON.stringify(p.stats) !== JSON.stringify(c.stats) || JSON.stringify(p.skillPicks) !== JSON.stringify(c.skillPicks));
+  // a different first class or level-1 skill picks can only come from a respec, whatever the level;
+  // other build changes count only at the same level (levelling up legitimately changes them)
+  const always = p.cls !== c.cls || (p.skillPicks && p.skillPicks.length && JSON.stringify(p.skillPicks) !== JSON.stringify(c.skillPicks));
+  const changed = always || (p.level === c.level && (p.sub !== c.sub || JSON.stringify(p.stats) !== JSON.stringify(c.stats)));
   if (changed) { respecs[id] = (respecs[id] || 0) + 1; warn(`respec detected for ${id}`); }
 }
 for (const c of Object.values(chars)) delete c._build;

@@ -9,6 +9,7 @@ module.exports = {
     '457d0a6e-9da8-4f95-a225-18382f0e94b5': 'Druid',
     'd8cadb42-0ff9-4049-afaf-e5d78d06a399': 'Barbarian',
     '721dfac3-92d4-41f5-b773-b7072a86232f': 'Fighter',
+    'ff4d9497-023c-434a-bd14-82fc367e991c': 'Paladin',
   },
   SUBCLASS: {
     '8fb57960-eb92-48f5-b99d-ab36519e4d4f': 'Hexblade',
@@ -18,6 +19,7 @@ module.exports = {
     'b927a22a-d64b-48d6-bc7c-38c5f7f6a061': 'DeathDomain',
     'f013d01b-3310-43f7-81bf-a51130442b5e': 'TrickeryDomain',
     'fe416267-36f0-4346-90fc-4aeb7f25ec07': 'CircleOfStars',
+    '3cc3d397-c47d-4966-87ae-88827f73f645': 'VengeanceOath',
   },
   RACE: {
     '5c39a726-71c8-4748-ba8d-f768b3c11a91': 'HalfOrc',
@@ -53,5 +55,5 @@ module.exports = {
     Haunted: { name: 'Haunted One', skills: ['Medicine', 'Intimidation'] },
   },
   // feat UUID prefix (first 8 hex) -> name; level-up entries carry the full UUID
-  FEAT8: { d215b9ad: 'Ability Improvement', ed4e367d: 'War Caster' },
+  FEAT8: { d215b9ad: 'Ability Improvement', ed4e367d: 'War Caster', c09815f7: 'Great Weapon Master' },
 };

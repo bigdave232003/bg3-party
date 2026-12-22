@@ -4,12 +4,13 @@
    "race": "Zariel Tiefling",
    "darkvision": "12 m",
    "saves": [
-    "STR",
-    "CON"
+    "WIS",
+    "CHA"
    ],
    "armour": [
     "Light",
     "Medium",
+    "Heavy",
     "Shields"
    ],
    "weapons": [
@@ -18,13 +19,16 @@
    ],
    "other": [
     "Hellish Resistance: resistant to fire damage",
-    "Legacy of Avernus: Thaumaturgy cantrip",
-    "Unarmoured Defence: adds Constitution to AC without armour"
+    "Legacy of Avernus: Thaumaturgy, and Searing Smite from level 3",
+    "Fighting Style: Defence (+1 AC in armour)",
+    "Great Weapon Master: big swings, extra attack on a kill or crit",
+    "Divine Health: immune to disease",
+    "Oath of Vengeance: Abjure Enemy, Vow of Enmity, Inquisitor's Might"
    ],
    "skills": {
     "Athletics": "Outlander background",
     "Survival": "Outlander background",
-    "Perception": "Picked",
+    "Persuasion": "Picked",
     "Intimidation": "Picked"
    },
    "expertise": [],
@@ -43,7 +47,7 @@
   "GLO_PathToMoonrise_SUB_UnderdarkPath": {
    "title": "Travel through the Underdark",
    "main": false,
-   "parent": "GLO_Tadpole",
+   "parent": "GLO_PathToMoonrise",
    "desc": "We learned that the best way to get to Moonrise Towers is through the Underdark. Tunnels beneath the temple of Selûne will lead us there.",
    "img": "story/quests/Enter_the_Underdark_Quest.webp",
    "wiki": "https://bg3.wiki/wiki/Travel_through_the_Underdark"
@@ -55,6 +59,30 @@
    "desc": "We found Volo performing for the goblins under significant duress. He was led into the camp's interior by a guard - he clearly needs help.",
    "img": "story/quests/Rescue_Volo_Quest.webp",
    "wiki": "https://bg3.wiki/wiki/Rescue_Volo"
+  },
+  "GLO_PathToMoonrise": {
+   "title": "Travel to Moonrise Towers",
+   "main": true,
+   "parent": null,
+   "desc": "Halsin told us the answers about the tadpoles lie at Moonrise Towers, past the shadow-cursed lands. There are two ways there: down through the Underdark, or over the mountain pass.",
+   "img": "story/quests/Chapter_2.webp",
+   "wiki": "https://bg3.wiki/wiki/Travel_to_Moonrise_Towers"
+  },
+  "GLO_PathToMoonrise_SUB_MountainPath": {
+   "title": "Travel through the Mountain Pass",
+   "main": false,
+   "parent": "GLO_PathToMoonrise",
+   "desc": "Halsin told us of the other route to Moonrise Towers: up through the mountain pass, past an old Githyanki crèche.",
+   "img": "story/quests/Travel_through_the_Mountain_Pass_Quest.webp",
+   "wiki": "https://bg3.wiki/wiki/Travel_through_the_Mountain_Pass"
+  },
+  "ORI_Avatar_ShadowHeart_SUB_ChosenOfShar": {
+   "title": "Follow Halsin's lead on the Justiciars",
+   "main": false,
+   "parent": "ORI_Avatar_ShadowHeart",
+   "desc": "Halsin recognised the symbol on Shadowheart's artefact. It belongs to the Justiciars, dark servants of Shar, and their trail leads to the shadow-cursed lands.",
+   "img": "story/quests/Shadowheart_Mysterious_Wound_Quest.webp",
+   "wiki": "https://bg3.wiki/wiki/Daughter_of_Darkness"
   }
  },
  "places": {
@@ -64,11 +92,30 @@
    "area": "Shattered Sanctum",
    "page": "Defiled_Temple",
    "img": "story/places/Defiled_Temple.webp"
+  },
+  "S_PLA_Plains_SUB": {
+   "sub": "S_PLA_Plains_SUB",
+   "name": "The Risen Road",
+   "area": "Risen Road",
+   "page": "The_Risen_Road",
+   "img": "story/places/Risen_Road.webp"
   }
  },
  "items": {
   "cfe4206d-0033-8301-3e3a-b2e98b737ca5": {
    "name": "Small toy ball",
+   "type": "Misc"
+  },
+  "c9602f79-27a8-4f79-b0f2-3aba300bd80f": {
+   "name": "Small toy ball",
+   "type": "Misc"
+  },
+  "71cb294d-744c-881b-372d-43a7fda8b87a": {
+   "name": "Silver spoon",
+   "type": "Misc"
+  },
+  "fda4986d-f927-4d5e-a4ac-7018e555c139": {
+   "name": "Scroll",
    "type": "Misc"
   }
  }
